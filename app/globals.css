@@ -93,7 +93,9 @@ section.block{padding:clamp(56px,8vw,128px) var(--pad)}
 
 /* quiénes somos: texto chico arriba, equipo en lista y foto abajo al centro al hacer hover */
 .about{text-align:center;position:relative;min-height:calc(100svh - var(--header-h));padding:clamp(28px,5vw,64px) var(--pad) clamp(200px,28vh,280px)}
-.about .intro{max-width:760px;margin:0 auto}
+.about{--fig-w:clamp(150px,20vw,260px);--photo-w:clamp(110px,10vw,170px);--duo-gap:clamp(28px,8vw,140px)}
+.about .intro{width:calc(var(--fig-w) + var(--photo-w) + var(--duo-gap));max-width:100%;margin:0 auto}
+.about .intro p.par+p.par{margin-top:1.4em}
 .about .intro p+p{margin-top:12px}
 .about .group{margin-top:clamp(40px,6vw,72px);display:grid;grid-template-columns:1fr 1fr;gap:24px}
 .about .group .label{display:block;margin-bottom:6px}
@@ -194,9 +196,9 @@ section.block{padding:clamp(56px,8vw,128px) var(--pad)}
 
 /* quiénes somos: fotos siempre visibles, el texto aparece al pasar por cada una */
 .about{padding-bottom:clamp(64px,10vh,96px);display:flex;flex-direction:column}
-.about .duo{margin-top:auto;padding-top:clamp(28px,5vh,56px);display:flex;justify-content:center;align-items:flex-end;gap:clamp(28px,8vw,140px)}
-.fig{all:unset;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:14px;width:clamp(150px,20vw,260px)}
-.fig img{width:clamp(110px,10vw,170px);aspect-ratio:4/5;object-fit:cover;display:block}
+.about .duo{margin-top:auto;padding-top:clamp(28px,5vh,56px);display:flex;justify-content:center;align-items:flex-end;gap:var(--duo-gap)}
+.fig{all:unset;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:14px;width:var(--fig-w)}
+.fig img{width:var(--photo-w);aspect-ratio:4/5;object-fit:cover;display:block}
 .fig-text{display:flex;flex-direction:column;gap:2px;text-align:center;font-size:clamp(12px,0.8vw,14px);line-height:1.5;color:var(--gray);opacity:0;min-height:7.5em;justify-content:flex-end}
 .fig-text strong{font-weight:500;color:var(--ink)}
 .fig.on .fig-text{opacity:1}
