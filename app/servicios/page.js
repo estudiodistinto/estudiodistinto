@@ -1,6 +1,6 @@
 'use client';
 import Link from 'next/link';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useLang } from '@/lib/lang';
 
 // Lista centrada: al pasar el mouse sobre un servicio los demás se atenúan y abajo
@@ -27,8 +27,19 @@ export default function Servicios() {
   const [activo, setActivo] = useState(null);
   const items = t.servicios.items;
 
+  // En pantallas táctiles no hay hover: la birome recorre los servicios sola, despacio.
+  // Cualquier servicio se puede tocar para entrar.
+  useEffect(() => {
+    if (!window.matchMedia('(hover: none)').matches) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const n = items.length;
+    setActivo(0);
+    const id = setInterval(() => setActivo((a) => ((a ?? -1) + 1) % n), 3800);
+    return () => clearInterval(id);
+  }, [items.length]);
+
   return (
-    <section className="svcpage" onMouseLeave={() => setActivo(null)}>
+    <section className="svcpage" onMouseLeave={() => { if (!window.matchMedia('(hover: none)').matches) setActivo(null); }}>
       <ul className="svclist">
         {items.map((s, i) => {
           const v = variante(i);
@@ -39,7 +50,7 @@ export default function Servicios() {
               className={activo === null ? '' : activo === i ? 'on' : 'off'}
               onMouseEnter={() => setActivo(i)}
               onFocus={() => setActivo(i)}
-              onBlur={() => setActivo(null)}
+              onBlur={() => { if (!window.matchMedia('(hover: none)').matches) setActivo(null); }}
             >
               {s.n}
             </Link>
