@@ -121,13 +121,13 @@ export default function Contacto() {
 
               {p.k === 'servicio' && (
                 <span className="chips">
-                  {opcionesServicio.map((o) => {
+                  {opcionesServicio.map((o, idx) => {
                     const on = valores.servicio.includes(o);
                     return (
                       <button
                         type="button"
                         key={o}
-                        className={'chip' + (on ? ' on' : '')}
+                        className={'chip' + (idx % 3 === 1 ? ' pill' : '') + (on ? ' on' : '')}
                         onClick={() =>
                           set('servicio', on ? valores.servicio.filter((x) => x !== o) : [...valores.servicio, o])
                         }
