@@ -138,7 +138,7 @@ export default function Contacto() {
                   })}
                   {valores.servicio.includes(p.otros) && (
                     <input
-                      ref={inputRef}
+                      autoFocus
                       className="fill"
                       value={valores.otros}
                       placeholder={p.otrosPh}
@@ -177,7 +177,7 @@ export default function Contacto() {
                   onKeyDown={onKey}
                 />
               )}
-              {p.post && !p.area ? <span>{p.post}</span> : null}
+              {p.post && !p.area && !p.opciones && p.k !== 'servicio' ? <span>{p.post}</span> : null}
 
               <div className="actions">
                 {p.area ? (
