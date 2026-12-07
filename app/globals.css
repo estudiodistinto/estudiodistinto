@@ -204,5 +204,5 @@ section.block{padding:clamp(56px,8vw,128px) var(--pad)}
 /* servicios en celular: la descripción va justo debajo de la lista y 20% más grande */
 @media (max-width:700px){
   .svcpage{justify-content:center}
-  .svc-desc{position:static;transform:none;margin-top:36px;width:min(600px,88vw);font-size:10.8px;min-height:5em}
+  .svc-desc{position:static;transform:none;margin-top:36px;width:min(600px,88vw);font-size:clamp(9px,0.75vw,11px);min-height:5em}
 }
