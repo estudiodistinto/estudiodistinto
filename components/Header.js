@@ -19,7 +19,14 @@ export default function Header() {
 
   return (
     <header className="header">
-      <Link href="/" className="logo" aria-label="Estudio Distinto" onClick={() => setOpen(false)}>
+      <Link
+        href="/"
+        className="logo"
+        aria-label="Estudio Distinto"
+        onClick={() => setOpen(false)}
+        style={pathname === '/' ? { visibility: 'hidden' } : undefined}
+        tabIndex={pathname === '/' ? -1 : undefined}
+      >
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src="/logo.svg" alt="Estudio Distinto" />
       </Link>
