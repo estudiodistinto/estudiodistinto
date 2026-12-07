@@ -185,3 +185,5 @@ section.block{padding:clamp(56px,8vw,128px) var(--pad)}
 .go.skip{color:var(--gray);border-color:var(--gray)}
 .err{font-size:11px;color:#B3261E;margin-top:8px}
 .chip.pill{border-radius:999px;padding:4px 14px}
+.back{position:absolute;top:10px;left:var(--pad);font-size:12px;font-style:italic;z-index:2}
+.back:hover{text-decoration:underline}

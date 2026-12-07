@@ -1,5 +1,6 @@
 'use client';
 import { useState } from 'react';
+import Link from 'next/link';
 import { useLang } from '@/lib/lang';
 
 const LOREM =
@@ -23,6 +24,9 @@ export default function WorkGrid({ trabajos }) {
 
   return (
     <div className="works" onMouseLeave={() => setActivo(null)}>
+      <Link href="/servicios" className="back" aria-label={lang === 'es' ? 'Volver a servicios' : 'Back to services'}>
+        ← {lang === 'es' ? 'Servicios' : 'Services'}
+      </Link>
       <div className="works-center" aria-live="polite">
         {w && (
           <>
