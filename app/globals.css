@@ -208,3 +208,5 @@ section.block{padding:clamp(56px,8vw,128px) var(--pad)}
   .svcpage{justify-content:center}
   .svc-desc{position:static;transform:none;margin-top:36px;width:min(600px,88vw);font-size:clamp(9px,0.75vw,11px);min-height:5em}
 }
+/* quiénes somos: mismo tamaño de texto que los servicios */
+.about .body,.fig-text{font-size:clamp(9px,0.75vw,11px)}
