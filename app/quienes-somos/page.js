@@ -30,7 +30,8 @@ export default function QuienesSomos() {
             onClick={() => { if (tipo.current !== 'mouse') setActiva(activa === k ? null : k); }}
           >
             <span className="fig-text">
-              <strong>{t.fundadoras[k].name}</strong>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img className={`firma ${k}`} src={`/fundadoras/firma-${k}.png`} alt={t.fundadoras[k].name} />
               <span>{t.fundadoras[k].role}</span>
               <span>{t.fundadoras[k].text}</span>
             </span>

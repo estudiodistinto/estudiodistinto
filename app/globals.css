@@ -209,3 +209,5 @@ section.block{padding:clamp(56px,8vw,128px) var(--pad)}
 @keyframes altA{0%{opacity:1}50%{opacity:0}100%{opacity:0}}
 @keyframes altB{0%{opacity:0}50%{opacity:1}100%{opacity:1}}
 @media (prefers-reduced-motion:reduce){.alt-a{animation:none;opacity:1}.alt-b{animation:none;opacity:0}}
+.fig .fig-text .firma{height:22px;width:auto;aspect-ratio:auto;object-fit:contain;align-self:center;margin-bottom:4px;display:block}
+.fig .fig-text .firma.shirly{height:32px}
