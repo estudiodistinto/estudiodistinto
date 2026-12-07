@@ -103,9 +103,9 @@ export default function Contacto() {
 
   return (
     <section className="contact">
-      <p className="body contact-title">{t.contacto.titulo}</p>
       <div className="convo-wrap">
       <div className="convo">
+        <p className="body contact-title">{t.contacto.titulo}</p>
         {pasos.slice(0, paso + 1).map((p, i) => {
           const activo = i === paso;
           const v = valorDe(p);
