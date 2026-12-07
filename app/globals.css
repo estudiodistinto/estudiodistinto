@@ -196,4 +196,16 @@ section.block{padding:clamp(56px,8vw,128px) var(--pad)}
 .fig-text{display:flex;flex-direction:column;gap:2px;text-align:center;font-size:clamp(12px,0.8vw,14px);line-height:1.5;color:var(--gray);opacity:0;min-height:7.5em;justify-content:flex-end}
 .fig-text strong{font-weight:500;color:var(--ink)}
 .fig.on .fig-text{opacity:1}
-.slogan{position:absolute;left:0;right:0;bottom:clamp(64px,12vh,120px);text-align:center;font-size:10px;font-style:italic;letter-spacing:.02em;color:var(--ink)}
+
+/* landing: logo y frase se alternan de golpe, sin fundido */
+:root{--rosa:#DC7FBE}
+.alt{position:relative;width:min(560px,80vw);height:200px}
+.alt>div{position:absolute;inset:0;display:grid;place-items:center}
+.alt .alt-a img{width:min(190px,44vw);display:block}
+.alt .phrase{display:block;width:min(520px,76vw);aspect-ratio:1596/222;background:var(--rosa);-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat}
+.alt .phrase-text{font-size:clamp(18px,2.2vw,26px);font-style:italic;color:var(--rosa)}
+.alt-a{animation:altA 4.8s steps(1,end) infinite}
+.alt-b{animation:altB 4.8s steps(1,end) infinite}
+@keyframes altA{0%{opacity:1}50%{opacity:0}100%{opacity:0}}
+@keyframes altB{0%{opacity:0}50%{opacity:1}100%{opacity:1}}
+@media (prefers-reduced-motion:reduce){.alt-a{animation:none;opacity:1}.alt-b{animation:none;opacity:0}}
