@@ -5,7 +5,7 @@
 :root{
   --ink:#161613; --paper:#FFFFFF; --soft:#EFEFE6; --gray:#6C6C64; --line:rgba(22,22,19,.14);
   --pad:clamp(20px,6.7vw,128px);
-  --header-h:76px;
+  --header-h:60px;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -26,12 +26,12 @@ section.block{padding:clamp(56px,8vw,128px) var(--pad)}
 
 /* header fijo */
 .header{position:fixed;inset:0 0 auto 0;height:var(--header-h);background:rgba(255,255,255,.92);backdrop-filter:blur(8px);z-index:50;display:flex;align-items:center;justify-content:space-between;padding:0 var(--pad)}
-.header .logo img{height:44px;width:auto}
-.nav{display:flex;align-items:center;gap:clamp(18px,2.6vw,44px);font-size:18px}
-.nav a{padding:6px 0;border-bottom:1px solid transparent}
+.header .logo img{height:34px;width:auto}
+.nav{display:flex;align-items:center;gap:clamp(14px,1.8vw,28px);font-size:13px}
+.nav a{padding:4px 0;border-bottom:1px solid transparent}
 .nav a:hover,.nav a[aria-current="page"]{border-bottom-color:var(--ink)}
 .lang{display:flex;gap:2px;border:1px solid var(--ink);border-radius:999px;padding:2px}
-.lang button{all:unset;cursor:pointer;font-size:14px;font-weight:500;padding:5px 11px;border-radius:999px}
+.lang button{all:unset;cursor:pointer;font-size:11px;font-weight:500;padding:3px 8px;border-radius:999px}
 .lang button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
 .lang button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 .burger{all:unset;display:none;cursor:pointer;font-size:16px;padding:8px 4px}
