@@ -218,3 +218,6 @@ section.block{padding:clamp(56px,8vw,128px) var(--pad)}
 }
 /* quiénes somos: mismo tamaño de texto que los servicios */
 .about .body,.fig-text{font-size:clamp(9px,0.75vw,11px)}
+
+/* cursor: mini círculo negro (con borde blanco fino para que se vea sobre fondos negros) */
+*,*::before,*::after{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16'%3E%3Ccircle cx='8' cy='8' r='6' fill='%23000' stroke='%23fff' stroke-width='1.5'/%3E%3C/svg%3E") 8 8, auto !important}
