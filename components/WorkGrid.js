@@ -118,16 +118,6 @@ export default function WorkGrid({ trabajos }) {
       ) : (
         <>
           <div className="works-field">
-            <div className="works-center" aria-live="polite">
-              {ver ? (
-                <>
-                  <p className="works-meta">{ver.titulo}</p>
-                  <p className="works-meta muted">{[ver.cliente, ver.servicio].filter(Boolean).join(' · ')}</p>
-                </>
-              ) : (
-                <p className="works-meta muted">{t.trabajos.title}</p>
-              )}
-            </div>
             {piezas.map((it, i) => (
               <button
                 key={it.src}
@@ -143,9 +133,17 @@ export default function WorkGrid({ trabajos }) {
               >
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={it.src} alt="" loading="lazy" />
-                <span className="wk-cap">{String(it.pi + 1).padStart(2, '0')} {proyectos[it.pi].titulo}</span>
               </button>
             ))}
+          </div>
+
+          <div className="works-epi" aria-live="polite">
+            {ver && (
+              <>
+                <p className="works-meta">{[ver.titulo, ver.cliente, ver.servicio].filter(Boolean).join(' · ')}</p>
+                <p className="works-epi-desc">{textoDe(ver)}</p>
+              </>
+            )}
           </div>
 
           {abrirP && (
