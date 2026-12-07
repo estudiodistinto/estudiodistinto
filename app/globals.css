@@ -197,6 +197,8 @@ section.block{padding:clamp(56px,8vw,128px) var(--pad)}
 .fig-text strong{font-weight:500;color:var(--ink)}
 .fig.on .fig-text{opacity:1}
 
-.slogan{position:absolute;left:0;right:0;bottom:clamp(64px,12vh,120px);text-align:center;font-size:13px;letter-spacing:-0.005em;color:#000}
+.slogan{position:absolute;left:0;right:0;bottom:clamp(64px,12vh,120px);text-align:center;font-size:13px;letter-spacing:-0.005em;color:#000;opacity:0;animation:aparece .01s linear 4.2s forwards}
+@keyframes aparece{to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.slogan{opacity:1;animation:none}}
 .fig .fig-text .firma{height:22px;width:auto;max-width:100%;aspect-ratio:auto;object-fit:contain;align-self:center;margin-bottom:4px;display:block}
 .fig .fig-text .firma.shirly{height:32px}
