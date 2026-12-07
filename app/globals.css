@@ -6,7 +6,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 :root{
   --ink:#161613; --paper:#FFFFFF; --soft:#EFEFE6; --gray:#6C6C64; --line:rgba(22,22,19,.14);
   --pad:clamp(20px,6.7vw,128px);
-  --header-h:60px;
+  --header-h:76px;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -26,8 +26,9 @@ section.block{padding:clamp(56px,8vw,128px) var(--pad)}
 .label{font-weight:500;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--gray)}
 
 /* header fijo */
-.header{position:fixed;inset:0 0 auto 0;height:var(--header-h);background:rgba(255,255,255,.92);backdrop-filter:blur(8px);z-index:50;display:flex;align-items:center;justify-content:space-between;padding:0 var(--pad)}
-.header .logo img{height:41px;width:auto}
+.header{position:fixed;inset:0 0 auto 0;height:var(--header-h);background:rgba(255,255,255,.92);backdrop-filter:blur(8px);z-index:50;display:flex;align-items:flex-start;justify-content:space-between;padding:16px var(--pad) 0}
+.header .logo{display:block;line-height:0}
+.header .logo img{height:49px;width:auto;display:block}
 
 /* hero (landing: logo + logos de clientes, todo en una pantalla) */
 .hero{position:relative;height:calc(100svh - var(--header-h));min-height:420px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(40px,8vh,80px);padding:0 var(--pad)}
@@ -150,7 +151,7 @@ section.block{padding:clamp(56px,8vw,128px) var(--pad)}
 .lang button:focus-visible{outline:1px solid var(--ink);outline-offset:3px}
 
 /* menú: "Menú" arriba a la derecha; al abrir, las opciones caen en diagonal como etiquetas */
-.menu{position:relative}
+.menu{position:relative;display:flex}
 .menu-btn{all:unset;cursor:pointer;font-size:13px;padding:5px 16px;border:1px solid var(--ink);line-height:1.2}
 .menu-btn:hover{background:var(--ink);color:var(--paper)}
 .menu-btn:focus-visible{outline:1px solid var(--ink);outline-offset:3px}
