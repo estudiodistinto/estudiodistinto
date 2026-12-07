@@ -1,38 +1,47 @@
 'use client';
+import { useState } from 'react';
 import { useLang } from '@/lib/lang';
+
+const personas = ['milena', 'shirly'];
 
 export default function QuienesSomos() {
   const { t } = useLang();
+  const [activa, setActiva] = useState(null);
+
   return (
-    <>
-      <section className="block">
-        <div className="split">
-          <h1 className="title">{t.quienes.title}</h1>
-          <p className="body">{t.quienes.body}</p>
-        </div>
-      </section>
+    <section className="about" onMouseLeave={() => setActiva(null)}>
+      <div className="intro">
+        <p className="body">{t.quienes.title}</p>
+        <p className="body muted">{t.quienes.body}</p>
+        <p className="body" style={{ marginTop: 20 }}>{t.fundadoras.intro}</p>
+      </div>
 
-      <section className="block" style={{ paddingTop: 0 }}>
-        <p className="lead" style={{ maxWidth: 1100 }}>{t.fundadoras.intro}</p>
-        <div className="founders">
-          {['milena', 'shirly'].map((k) => (
-            <div className="founder" key={k}>
-              <div className="photo">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={`/fundadoras/${k}.jpg`} alt={t.fundadoras[k].name} />
-              </div>
-              <h3>{t.fundadoras[k].name}. {t.fundadoras[k].role}</h3>
-              <p className="body muted">{t.fundadoras[k].text}</p>
-            </div>
-          ))}
-        </div>
-      </section>
+      <div className="group">
+        <span className="label">{t.fundadoras.label}</span>
+        {personas.map((k) => (
+          <button
+            key={k}
+            type="button"
+            className={'person' + (activa === k ? ' on' : '')}
+            onMouseEnter={() => setActiva(k)}
+            onFocus={() => setActiva(k)}
+            onBlur={() => setActiva(null)}
+            onClick={() => setActiva(activa === k ? null : k)}
+          >
+            <strong>{t.fundadoras[k].name}</strong> — {t.fundadoras[k].role}. {t.fundadoras[k].text}
+          </button>
+        ))}
+      </div>
 
-      <section className="block" style={{ borderTop: '1px solid var(--line)' }}>
-        <h2 className="title" style={{ maxWidth: 900 }}>{t.afinidad.title}</h2>
-        <p className="lead" style={{ maxWidth: 1100, marginTop: 32 }}>{t.afinidad.lead}</p>
-        <p className="body muted" style={{ marginTop: 20 }}>{t.afinidad.list}</p>
-      </section>
-    </>
+      {personas.map((k) => (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img
+          key={k}
+          className={'person-photo' + (activa === k ? ' on' : '')}
+          src={`/fundadoras/${k}.jpg`}
+          alt={t.fundadoras[k].name}
+        />
+      ))}
+    </section>
   );
 }
