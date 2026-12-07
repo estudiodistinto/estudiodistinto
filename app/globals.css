@@ -29,7 +29,7 @@ section.block{padding:clamp(56px,8vw,128px) var(--pad)}
 .header .logo img{height:34px;width:auto}
 
 /* hero (landing: logo + logos de clientes, todo en una pantalla) */
-.hero{height:calc(100svh - var(--header-h));min-height:420px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(40px,8vh,80px);padding:0 var(--pad)}
+.hero{position:relative;height:calc(100svh - var(--header-h));min-height:420px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(40px,8vh,80px);padding:0 var(--pad)}
 .hero-logo img{width:min(190px,44vw);height:auto}
 
 /* quiénes somos */
@@ -196,3 +196,4 @@ section.block{padding:clamp(56px,8vw,128px) var(--pad)}
 .fig-text{display:flex;flex-direction:column;gap:2px;text-align:center;font-size:clamp(12px,0.8vw,14px);line-height:1.5;color:var(--gray);opacity:0;min-height:7.5em;justify-content:flex-end}
 .fig-text strong{font-weight:500;color:var(--ink)}
 .fig.on .fig-text{opacity:1}
+.slogan{position:absolute;left:0;right:0;bottom:clamp(64px,12vh,120px);text-align:center;font-size:10px;font-style:italic;letter-spacing:.02em;color:var(--ink)}
