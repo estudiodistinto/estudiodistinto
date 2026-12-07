@@ -33,7 +33,7 @@ function rng(seed) {
 function disponer(n) {
   const r = rng(20241207);
   const cols = n <= 6 ? 4 : Math.ceil(Math.sqrt(n * 2.4));
-  const rows = Math.max(3, Math.ceil((n * 2.2) / cols));
+  const rows = n <= 9 ? 3 : Math.ceil((n * 2.2) / cols);
   const celdas = [];
   for (let y = 0; y < rows; y++) {
     for (let x = 0; x < cols; x++) {
@@ -47,13 +47,13 @@ function disponer(n) {
     const j = Math.floor(r() * (i + 1));
     [celdas[i], celdas[j]] = [celdas[j], celdas[i]];
   }
-  const hmax = Math.min(20, 64 / rows); // alto máximo (vh): baja cuando hay más filas
+  const hmax = Math.min(30, 68 / rows); // alto máximo (vh): baja cuando hay más filas
   return Array.from({ length: n }, (_, i) => {
     const c = celdas[i % celdas.length];
     return {
       fx: (c.x + 0.05 + 0.7 * r()) / cols, // 0..1 dentro del espacio libre
       fy: (c.y + 0.05 + 0.6 * r()) / rows,
-      h: hmax * (0.6 + 0.4 * r()), // alto en vh
+      h: hmax * (0.78 + 0.22 * r()), // alto en vh
       d: 7 + 8 * r(), // duración de la deriva (s)
       de: -10 * r(), // desfase
     };
@@ -123,7 +123,7 @@ export default function WorkGrid({ trabajos }) {
                 key={it.src}
                 type="button"
                 className={'wk' + (hover === it.pi ? ' on' : '')}
-                style={{ left: `calc((100% - var(--h) / 1.414) * ${pos[i].fx})`, top: `calc((100% - var(--h) - 16px) * ${pos[i].fy})`, '--h': pos[i].h + 'vh', '--d': pos[i].d + 's', '--de': pos[i].de + 's' }}
+                style={{ left: `calc((100% - var(--h) / 1.414) * ${pos[i].fx})`, top: `calc((100% - var(--h) - 16px) * ${pos[i].fy})`, '--h': pos[i].h + 'vh', '--ox': pos[i].fx < 0.3 ? '0%' : pos[i].fx > 0.7 ? '100%' : '50%', '--oy': pos[i].fy < 0.34 ? '0%' : pos[i].fy > 0.66 ? '100%' : '50%', '--d': pos[i].d + 's', '--de': pos[i].de + 's' }}
                 onMouseEnter={() => setHover(it.pi)}
                 onMouseLeave={() => setHover(null)}
                 onFocus={() => setHover(it.pi)}
