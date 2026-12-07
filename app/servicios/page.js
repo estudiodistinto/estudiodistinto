@@ -1,33 +1,34 @@
 'use client';
+import Link from 'next/link';
+import { useState } from 'react';
 import { useLang } from '@/lib/lang';
 
+// Lista centrada: al pasar el mouse sobre un servicio los demás se atenúan y abajo
+// aparece lo que incluye. Al hacer clic lleva a Trabajos.
 export default function Servicios() {
   const { t } = useLang();
-  return (
-    <>
-      <section className="block">
-        <p className="label">{t.servicios.title}</p>
-        <h1 className="title" style={{ maxWidth: 1000, marginTop: 20 }}>{t.servicios.lead}</h1>
-        <ul className="svc" style={{ marginTop: 64 }}>
-          {t.servicios.items.map((s) => (
-            <li key={s}>{s}</li>
-          ))}
-        </ul>
-      </section>
+  const [activo, setActivo] = useState(null);
+  const items = t.servicios.items;
 
-      <section className="block" style={{ paddingTop: 0 }}>
-        <div className="split">
-          <h2 className="title">{t.proceso.title}</h2>
-          <div className="steps">
-            {t.proceso.steps.map((s) => (
-              <div className="step" key={s.t}>
-                <h3>{s.t}</h3>
-                <p className="body muted">{s.d}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-    </>
+  return (
+    <section className="svcpage" onMouseLeave={() => setActivo(null)}>
+      <p className="label svc-title">{t.servicios.title}</p>
+      <ul className="svclist">
+        {items.map((s, i) => (
+          <li key={s.n}>
+            <Link
+              href="/trabajos"
+              className={activo === null ? '' : activo === i ? 'on' : 'off'}
+              onMouseEnter={() => setActivo(i)}
+              onFocus={() => setActivo(i)}
+              onBlur={() => setActivo(null)}
+            >
+              {s.n}
+            </Link>
+          </li>
+        ))}
+      </ul>
+      <p className="svc-desc" aria-live="polite">{activo !== null ? items[activo].d : ''}</p>
+    </section>
   );
 }
