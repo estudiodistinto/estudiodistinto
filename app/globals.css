@@ -104,12 +104,12 @@ section.block{padding:clamp(56px,8vw,128px) var(--pad)}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
 /* quiénes somos: texto chico arriba, equipo en lista y foto abajo al centro al hacer hover */
-.about{position:relative;min-height:calc(100svh - var(--header-h));padding:clamp(28px,5vw,64px) var(--pad) clamp(200px,28vh,280px)}
-.about .intro{max-width:760px}
+.about{text-align:center;position:relative;min-height:calc(100svh - var(--header-h));padding:clamp(28px,5vw,64px) var(--pad) clamp(200px,28vh,280px)}
+.about .intro{max-width:760px;margin:0 auto}
 .about .intro p+p{margin-top:12px}
-.about .group{margin-top:clamp(28px,4vw,48px)}
+.about .group{margin-top:clamp(40px,6vw,72px);display:grid;grid-template-columns:1fr 1fr;gap:24px}
 .about .group .label{display:block;margin-bottom:6px}
-.person{all:unset;display:block;cursor:pointer;font-size:clamp(12px,0.8vw,14px);line-height:1.5;padding:2px 0;color:var(--gray);transition:color .15s}
+.person{all:unset;display:flex;flex-direction:column;gap:2px;align-items:center;text-align:center;cursor:pointer;font-size:clamp(12px,0.8vw,14px);line-height:1.5;padding:2px 0;color:var(--gray);transition:color .15s}
 .person strong{font-weight:500;color:var(--ink)}
 .person:hover,.person:focus-visible,.person.on{color:var(--ink)}
 .person-photo{position:absolute;left:50%;bottom:clamp(20px,4vh,40px);transform:translateX(-50%);width:clamp(120px,11vw,190px);aspect-ratio:4/5;object-fit:cover;opacity:0;pointer-events:none;transition:opacity .2s}

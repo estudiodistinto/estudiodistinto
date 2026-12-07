@@ -17,7 +17,6 @@ export default function QuienesSomos() {
       </div>
 
       <div className="group">
-        <span className="label">{t.fundadoras.label}</span>
         {personas.map((k) => (
           <button
             key={k}
@@ -28,7 +27,9 @@ export default function QuienesSomos() {
             onBlur={() => setActiva(null)}
             onClick={() => setActiva(activa === k ? null : k)}
           >
-            <strong>{t.fundadoras[k].name}</strong> — {t.fundadoras[k].role}. {t.fundadoras[k].text}
+            <strong>{t.fundadoras[k].name}</strong>
+            <span>{t.fundadoras[k].role}</span>
+            <span>{t.fundadoras[k].text}</span>
           </button>
         ))}
       </div>
