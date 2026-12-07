@@ -12,7 +12,6 @@ export default function Servicios() {
 
   return (
     <section className="svcpage" onMouseLeave={() => setActivo(null)}>
-      <p className="label svc-title">{t.servicios.title}</p>
       <ul className="svclist">
         {items.map((s, i) => (
           <li key={s.n} className="svcitem">
