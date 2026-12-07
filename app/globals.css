@@ -122,7 +122,7 @@ section.block{padding:clamp(56px,8vw,128px) var(--pad)}
 .works-center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:4px;padding:0 calc(var(--pad) + 170px) 0 var(--pad)}
 .works-meta{font-size:clamp(10px,0.75vw,12px);line-height:1.5}
 .works-desc{max-width:420px;margin-top:14px;font-size:clamp(9px,0.7vw,11px);line-height:1.5;color:var(--gray)}
-.strip{list-style:none;margin:0;padding:6px 6px 6px 0;position:absolute;right:calc(var(--pad) - 6px);top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:8px;max-height:calc(100svh - var(--header-h) - 40px);overflow-y:auto;scrollbar-width:none}
+.strip{list-style:none;margin:0;padding:6px 6px 6px 0;position:absolute;right:calc(var(--pad) - 6px);top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:8px;max-height:calc(100svh - var(--header-h) - 110px);overflow-y:auto;scrollbar-width:none}
 .strip::-webkit-scrollbar{display:none}
 .thumb{all:unset;cursor:pointer;display:flex;align-items:center;justify-content:flex-end;gap:6px}
 .thumb .n{font-size:8px;color:var(--gray);opacity:0;transition:opacity .15s}
@@ -171,7 +171,7 @@ section.block{padding:clamp(56px,8vw,128px) var(--pad)}
 .sentence.done{all:unset;cursor:pointer;display:block;text-align:center;font-size:clamp(12px,0.9vw,14px);line-height:1.5;color:var(--gray);max-width:100%}
 .sentence.done .ans{color:var(--ink);border-bottom:1px solid var(--ink)}
 .sentence.done:hover{color:var(--ink)}
-.fill{font:inherit;font-size:inherit;color:var(--ink);background:transparent;border:0;border-bottom:1px solid var(--ink);border-radius:0;padding:0 2px;text-align:center;outline:0;max-width:100%;min-width:8ch}
+.fill{caret-color:var(--ink);font:inherit;font-size:inherit;color:var(--ink);background:transparent;border:0;border-bottom:1px solid var(--ink);border-radius:0;padding:0 2px;text-align:center;outline:0;max-width:100%;min-width:8ch}
 .fill::placeholder{color:#B5B5AD}
 .fill.area{display:block;width:100%;margin-top:10px;border:1px solid var(--ink);padding:10px 12px;text-align:left;resize:vertical;line-height:1.5}
 .chips{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:10px}

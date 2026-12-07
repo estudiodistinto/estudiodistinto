@@ -141,11 +141,10 @@ export default function Contacto() {
                       autoFocus
                       className="fill"
                       value={valores.otros}
-                      placeholder={p.otrosPh}
-                      maxLength={120}
+                                            maxLength={120}
                       onChange={(e) => set('otros', e.target.value)}
                       onKeyDown={onKey}
-                      style={{ width: Math.max(14, (valores.otros || p.otrosPh).length + 1) + 'ch' }}
+                      style={{ width: Math.max(14, valores.otros.length + 2) + 'ch' }}
                     />
                   )}
                 </span>
@@ -157,12 +156,11 @@ export default function Contacto() {
                   className="fill"
                   type={p.k === 'email' ? 'email' : 'text'}
                   value={valores[p.k] || ''}
-                  placeholder={p.ph}
-                  maxLength={200}
+                                    maxLength={200}
                   autoComplete={p.k === 'nombre' ? 'name' : p.k === 'email' ? 'email' : 'off'}
                   onChange={(e) => set(p.k, e.target.value)}
                   onKeyDown={onKey}
-                  style={{ width: Math.max(10, (valores[p.k] || p.ph).length + 1) + 'ch' }}
+                  style={{ width: Math.max(14, (valores[p.k] || '').length + 2) + 'ch' }}
                 />
               )}
               {p.area && (
@@ -170,8 +168,7 @@ export default function Contacto() {
                   ref={inputRef}
                   className="fill area"
                   value={valores[p.k] || ''}
-                  placeholder={p.ph}
-                  maxLength={4000}
+                                    maxLength={4000}
                   rows={3}
                   onChange={(e) => set(p.k, e.target.value)}
                   onKeyDown={onKey}
