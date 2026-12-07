@@ -2,6 +2,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { useLang } from '@/lib/lang';
 import { contacto } from '@/lib/i18n';
+import Logos from '@/components/Logos';
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -76,16 +77,33 @@ export default function Contacto() {
     }
   };
 
+  const abajo = (
+    <>
+      <div className="contact-clients">
+        <Logos />
+      </div>
+      <div className="direct">
+        <a href={`mailto:${contacto.email}`}>{contacto.email}</a>
+        <a href={contacto.instagramUrl} target="_blank" rel="noopener noreferrer">{contacto.instagram}</a>
+        <span>{contacto.telefono}</span>
+      </div>
+    </>
+  );
+
   if (estado === 'ok') {
     return (
       <section className="contact">
-        <p className="sentence">{t.contacto.ok}</p>
+        <div className="convo-wrap">
+          <p className="sentence">{t.contacto.ok}</p>
+        </div>
+        {abajo}
       </section>
     );
   }
 
   return (
     <section className="contact">
+      <div className="convo-wrap">
       <div className="convo">
         {pasos.slice(0, paso + 1).map((p, i) => {
           const activo = i === paso;
@@ -216,11 +234,8 @@ export default function Contacto() {
         />
       </div>
 
-      <div className="direct">
-        <a href={`mailto:${contacto.email}`}>{contacto.email}</a>
-        <a href={contacto.instagramUrl} target="_blank" rel="noopener noreferrer">{contacto.instagram}</a>
-        <span>{contacto.telefono}</span>
       </div>
+      {abajo}
     </section>
   );
 }

@@ -8,7 +8,6 @@ const links = [
   { href: '/quienes-somos', key: 'quienes' },
   { href: '/servicios', key: 'servicios' },
   { href: '/trabajos', key: 'trabajos' },
-  { href: '/clientes', key: 'clientes' },
   { href: '/contacto', key: 'contacto' },
 ];
 
