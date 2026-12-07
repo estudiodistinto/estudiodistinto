@@ -1,5 +1,5 @@
 'use client';
-import { Suspense, useEffect, useState } from 'react';
+import { Suspense, useEffect, useMemo, useState } from 'react';
 import { useSearchParams } from 'next/navigation';
 import Link from 'next/link';
 import { useLang } from '@/lib/lang';
@@ -18,84 +18,153 @@ function Volver() {
   );
 }
 
-// trabajos: filas de la tabla `trabajos` de Supabase. Si está vacío, muestra 10 casilleros de ejemplo.
+// Posiciones "sueltas" pero siempre iguales (sin azar real, para que servidor y navegador coincidan).
+function rng(seed) {
+  let a = seed >>> 0;
+  return () => {
+    a = (a + 0x6d2b79f5) >>> 0;
+    let t = a;
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+function disponer(n) {
+  const r = rng(20241207);
+  const cols = n <= 6 ? 4 : Math.ceil(Math.sqrt(n * 2.4));
+  const rows = Math.max(3, Math.ceil((n * 2.2) / cols));
+  const celdas = [];
+  for (let y = 0; y < rows; y++) {
+    for (let x = 0; x < cols; x++) {
+      const cx = (x + 0.5) / cols;
+      const cy = (y + 0.5) / rows;
+      if (cx > 0.3 && cx < 0.7 && cy > 0.34 && cy < 0.66) continue; // el centro queda libre para el texto
+      celdas.push({ x, y });
+    }
+  }
+  for (let i = celdas.length - 1; i > 0; i--) {
+    const j = Math.floor(r() * (i + 1));
+    [celdas[i], celdas[j]] = [celdas[j], celdas[i]];
+  }
+  const hmax = Math.min(20, 64 / rows); // alto máximo (vh): baja cuando hay más filas
+  return Array.from({ length: n }, (_, i) => {
+    const c = celdas[i % celdas.length];
+    return {
+      fx: (c.x + 0.05 + 0.7 * r()) / cols, // 0..1 dentro del espacio libre
+      fy: (c.y + 0.05 + 0.6 * r()) / rows,
+      h: hmax * (0.6 + 0.4 * r()), // alto en vh
+      d: 7 + 8 * r(), // duración de la deriva (s)
+      de: -10 * r(), // desfase
+    };
+  });
+}
+
+// trabajos: filas de la tabla `trabajos` de Supabase. Cada fila es un proyecto con varias imágenes (`imagenes`).
 export default function WorkGrid({ trabajos }) {
-  const { lang } = useLang();
-  const [activo, setActivo] = useState(null);
+  const { lang, t } = useLang();
+  const [hover, setHover] = useState(null); // índice de proyecto bajo el mouse
+  const [abierto, setAbierto] = useState(null); // índice de proyecto abierto
   const [idx, setIdx] = useState(0);
-  const hay = trabajos && trabajos.length > 0;
-  const items = hay
-    ? trabajos
-    : Array.from({ length: 10 }, (_, i) => ({
-        id: 'ph' + i,
-        titulo: 'Nombre del proyecto',
-        cliente: 'Cliente',
-        servicio: 'Servicio',
-      }));
-  const w = activo !== null ? items[activo] : null;
-  const slides = w ? ((Array.isArray(w.imagenes) && w.imagenes.length ? w.imagenes : [w.imagen_url]).filter(Boolean)) : [];
+
+  const proyectos = trabajos || [];
+  const piezas = useMemo(
+    () =>
+      proyectos.flatMap((p, pi) => {
+        const imgs = (Array.isArray(p.imagenes) && p.imagenes.length ? p.imagenes : [p.imagen_url]).filter(Boolean);
+        return imgs.map((src, k) => ({ src, pi, k }));
+      }),
+    [proyectos]
+  );
+  const pos = useMemo(() => disponer(piezas.length), [piezas.length]);
+
+  const textoDe = (p) => (lang === 'es' ? p.descripcion_es : p.descripcion_en) || LOREM;
+  const ver = hover !== null ? proyectos[hover] : null;
+
+  const abrirP = abierto !== null ? proyectos[abierto] : null;
+  const slides = abrirP ? (Array.isArray(abrirP.imagenes) && abrirP.imagenes.length ? abrirP.imagenes : [abrirP.imagen_url]).filter(Boolean) : [];
   const total = slides.length;
 
-  // Al cambiar de proyecto, vuelve a la primera imagen y precarga las demás.
   useEffect(() => {
     setIdx(0);
     slides.forEach((src) => { const im = new Image(); im.src = src; });
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [activo]);
+  }, [abierto]);
 
-  // Pasa sola cada unos segundos (si hay más de una imagen y no hay "reducir movimiento").
   useEffect(() => {
-    if (total < 2) return;
+    if (abierto === null || total < 2) return;
     if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const t = setInterval(() => setIdx((i) => (i + 1) % total), 3200);
-    return () => clearInterval(t);
-  }, [activo, total, idx]);
-  const descripcion = w && ((lang === 'es' ? w.descripcion_es : w.descripcion_en) || LOREM);
+    const timer = setInterval(() => setIdx((i) => (i + 1) % total), 3200);
+    return () => clearInterval(timer);
+  }, [abierto, total, idx]);
+
+  useEffect(() => {
+    if (abierto === null) return;
+    const onKey = (e) => {
+      if (e.key === 'Escape') setAbierto(null);
+      if (e.key === 'ArrowRight') setIdx((i) => (i + 1) % total);
+      if (e.key === 'ArrowLeft') setIdx((i) => (i - 1 + total) % total);
+    };
+    document.addEventListener('keydown', onKey);
+    return () => document.removeEventListener('keydown', onKey);
+  }, [abierto, total]);
 
   return (
-    <div className="works" onMouseLeave={() => setActivo(null)}>
+    <div className="works">
       <Suspense fallback={null}><Volver /></Suspense>
-      <div className="works-center" aria-live="polite">
-        {w && (
-          <>
-            <p className="works-meta">
-              [{String(activo + 1).padStart(2, '0')}] {w.titulo}
-            </p>
-            <p className="works-meta">{[w.cliente, w.servicio].filter(Boolean).join(' · ')}</p>
-            <p className="works-desc">{descripcion}</p>
-            {total > 0 && (
-              <button type="button" className="works-slide" onClick={() => setIdx((idx + 1) % total)} aria-label={lang === 'es' ? 'Siguiente imagen' : 'Next image'}>
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={slides[idx % total]} alt={w.titulo || ''} />
-                {total > 1 && <span className="works-count">{String((idx % total) + 1).padStart(2, '0')} / {String(total).padStart(2, '0')}</span>}
-              </button>
-            )}
-          </>
-        )}
-      </div>
 
-      <ol className="strip">
-        {items.map((it, i) => (
-          <li key={it.id}>
-            <button
-              type="button"
-              className={'thumb' + (activo === i ? ' on' : '')}
-              onMouseEnter={() => setActivo(i)}
-              onFocus={() => setActivo(i)}
-              onClick={() => setActivo(i)}
-              aria-label={`${String(i + 1).padStart(2, '0')} ${it.titulo || ''}`}
-            >
-              <span className="n">{String(i + 1).padStart(2, '0')}</span>
-              <span className="img">
-                {it.imagen_url && (
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img src={it.imagen_url} alt="" loading="lazy" />
-                )}
-              </span>
-            </button>
-          </li>
-        ))}
-      </ol>
+      {proyectos.length === 0 ? (
+        <p className="works-empty">{t.trabajos.empty}</p>
+      ) : (
+        <>
+          <div className="works-field">
+            <div className="works-center" aria-live="polite">
+              {ver ? (
+                <>
+                  <p className="works-meta">{ver.titulo}</p>
+                  <p className="works-meta muted">{[ver.cliente, ver.servicio].filter(Boolean).join(' · ')}</p>
+                </>
+              ) : (
+                <p className="works-meta muted">{t.trabajos.title}</p>
+              )}
+            </div>
+            {piezas.map((it, i) => (
+              <button
+                key={it.src}
+                type="button"
+                className={'wk' + (hover === it.pi ? ' on' : '')}
+                style={{ left: `calc((100% - var(--h) / 1.414) * ${pos[i].fx})`, top: `calc((100% - var(--h) - 16px) * ${pos[i].fy})`, '--h': pos[i].h + 'vh', '--d': pos[i].d + 's', '--de': pos[i].de + 's' }}
+                onMouseEnter={() => setHover(it.pi)}
+                onMouseLeave={() => setHover(null)}
+                onFocus={() => setHover(it.pi)}
+                onBlur={() => setHover(null)}
+                onClick={() => setAbierto(it.pi)}
+                aria-label={proyectos[it.pi].titulo}
+              >
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={it.src} alt="" loading="lazy" />
+                <span className="wk-cap">{String(it.pi + 1).padStart(2, '0')} {proyectos[it.pi].titulo}</span>
+              </button>
+            ))}
+          </div>
+
+          {abrirP && (
+            <div className="works-open" onClick={(e) => e.target === e.currentTarget && setAbierto(null)} role="dialog" aria-modal="true" aria-label={abrirP.titulo}>
+              <button type="button" className="works-close" onClick={() => setAbierto(null)}>{lang === 'es' ? 'Cerrar' : 'Close'}</button>
+              <div className="works-center-open">
+                <p className="works-meta">[{String(abierto + 1).padStart(2, '0')}] {abrirP.titulo}</p>
+                <p className="works-meta">{[abrirP.cliente, abrirP.servicio].filter(Boolean).join(' · ')}</p>
+                <p className="works-desc">{textoDe(abrirP)}</p>
+                <button type="button" className="works-slide" onClick={() => setIdx((idx + 1) % total)} aria-label={lang === 'es' ? 'Siguiente imagen' : 'Next image'}>
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={slides[idx % total]} alt={abrirP.titulo || ''} />
+                  {total > 1 && <span className="works-count">{String((idx % total) + 1).padStart(2, '0')} / {String(total).padStart(2, '0')}</span>}
+                </button>
+              </div>
+            </div>
+          )}
+        </>
+      )}
     </div>
   );
 }

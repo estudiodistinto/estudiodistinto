@@ -46,7 +46,7 @@ export default function Servicios() {
           return (
           <li key={s.n} className="svcitem">
             <Link
-              href="/trabajos?from=servicios"
+              href="/proyectos?from=servicios"
               className={activo === null ? '' : activo === i ? 'on' : 'off'}
               onMouseEnter={() => setActivo(i)}
               onFocus={() => setActivo(i)}
