@@ -201,3 +201,8 @@ section.block{padding:clamp(56px,8vw,128px) var(--pad)}
 .slogan{position:absolute;left:0;right:0;bottom:clamp(64px,12vh,120px);text-align:center;font-size:13px;letter-spacing:-0.005em;color:#000}
 .fig .fig-text .firma{height:22px;width:auto;max-width:100%;aspect-ratio:auto;object-fit:contain;align-self:center;margin-bottom:4px;display:block}
 .fig .fig-text .firma.shirly{height:32px}
+/* servicios en celular: la descripción va justo debajo de la lista y 20% más grande */
+@media (max-width:700px){
+  .svcpage{justify-content:center}
+  .svc-desc{position:static;transform:none;margin-top:36px;width:min(600px,88vw);font-size:10.8px;min-height:5em}
+}
