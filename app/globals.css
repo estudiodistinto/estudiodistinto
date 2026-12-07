@@ -72,8 +72,9 @@ section.block{padding:clamp(56px,8vw,128px) var(--pad)}
   .only-desktop{display:none}
   .only-mobile{display:flex}
   .logos{gap:26px}
-  .logos .row{flex-wrap:nowrap;gap:0 10px;justify-content:center}
-  .logos{--box-w:68px;--box-h:30px}
+  .logos{align-items:stretch}
+  .logos .row{flex-wrap:nowrap;gap:0;justify-content:space-between}
+  .logos{--box-w:56px;--box-h:24px}
 }
 .logos .name{font-size:18px;color:var(--gray)}
 
