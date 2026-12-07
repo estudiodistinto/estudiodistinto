@@ -18,11 +18,11 @@ main{padding-top:var(--header-h)}
 section.block{padding:clamp(56px,8vw,128px) var(--pad)}
 
 /* tipografía: tres niveles, igual que la presentación */
-.title{font-weight:400;font-size:clamp(34px,4.2vw,60px);line-height:1.06;letter-spacing:-0.03em;margin:0}
-.lead{font-size:clamp(22px,2.2vw,36px);line-height:1.3;letter-spacing:-0.01em}
-.body{font-size:clamp(17px,1.6vw,28px);line-height:1.3}
+.title{font-weight:400;font-size:clamp(20px,2.1vw,30px);line-height:1.06;letter-spacing:-0.03em;margin:0}
+.lead{font-size:clamp(14px,1.1vw,18px);line-height:1.3;letter-spacing:-0.01em}
+.body{font-size:clamp(12px,0.8vw,14px);line-height:1.3}
 .muted{color:var(--gray)}
-.label{font-weight:500;font-size:14px;letter-spacing:.08em;text-transform:uppercase;color:var(--gray)}
+.label{font-weight:500;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--gray)}
 
 /* header fijo */
 .header{position:fixed;inset:0 0 auto 0;height:var(--header-h);background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);z-index:50;display:flex;align-items:center;justify-content:space-between;padding:0 var(--pad)}
@@ -44,9 +44,8 @@ section.block{padding:clamp(56px,8vw,128px) var(--pad)}
 }
 
 /* hero (landing: logo + logos de clientes, todo en una pantalla) */
-.hero{height:calc(100svh - var(--header-h));min-height:460px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:0 var(--pad) clamp(24px,4vh,48px)}
-.hero-logo{flex:1;display:flex;align-items:center;justify-content:center;width:100%}
-.hero-logo img{width:min(600px,78vw);height:auto}
+.hero{height:calc(100svh - var(--header-h));min-height:420px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(40px,8vh,80px);padding:0 var(--pad)}
+.hero-logo img{width:min(190px,44vw);height:auto}
 
 /* quiénes somos */
 .split{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,6vw,96px)}
@@ -56,23 +55,24 @@ section.block{padding:clamp(56px,8vw,128px) var(--pad)}
 .founders{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,64px);margin-top:clamp(40px,6vw,96px)}
 .founder{display:flex;flex-direction:column;gap:12px}
 .founder .photo{aspect-ratio:1/1;background:var(--soft);display:grid;place-items:center;color:var(--gray);font-size:14px;text-align:center;padding:16px}
-.founder .photo{padding:0;overflow:hidden}
+.founder .photo{padding:0;overflow:hidden;width:30%;min-width:110px}
 .founder .photo img{width:100%;height:100%;object-fit:cover;display:block}
-.founder h3{font-weight:400;font-size:clamp(22px,2vw,28px);margin:8px 0 0}
+.founder h3{font-weight:400;font-size:clamp(13px,1vw,14px);margin:8px 0 0}
 @media (max-width:640px){.founders{grid-template-columns:1fr}}
 
 /* logos de clientes */
-.logos{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:20px clamp(24px,3.4vw,56px);max-width:1100px;width:100%}
+.logos{display:flex;flex-direction:column;align-items:center;gap:28px;width:100%}
+.logos .row{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:20px clamp(28px,4.2vw,72px)}
 .logos .cell{display:flex;align-items:center;justify-content:center}
 .logos img{max-width:100%;height:auto;object-fit:contain}
 .logos .name{font-size:18px;color:var(--gray)}
 
 /* servicios */
 .svc{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
-.svc li{padding:18px 0;border-bottom:1px solid var(--line);font-size:clamp(24px,2.6vw,36px);letter-spacing:-0.01em}
+.svc li{padding:10px 0;border-bottom:1px solid var(--line);font-size:clamp(14px,1.3vw,18px);letter-spacing:-0.01em}
 .steps{display:grid;gap:0;border-top:1px solid var(--line)}
-.step{display:grid;grid-template-columns:minmax(160px,300px) 1fr;gap:24px;padding:22px 0;border-bottom:1px solid var(--line)}
-.step h3{font-weight:400;font-size:clamp(24px,2.6vw,36px);margin:0;letter-spacing:-0.01em}
+.step{display:grid;grid-template-columns:minmax(120px,200px) 1fr;gap:16px;padding:12px 0;border-bottom:1px solid var(--line)}
+.step h3{font-weight:400;font-size:clamp(14px,1.3vw,18px);margin:0;letter-spacing:-0.01em}
 @media (max-width:640px){.step{grid-template-columns:1fr;gap:6px}}
 
 /* trabajos */
