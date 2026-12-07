@@ -1,20 +1,40 @@
 'use client';
 import { clientes } from '@/lib/clientes';
 
-// Dos líneas parejas: la primera con la mitad (redondeada hacia arriba) y la segunda con el resto.
-export default function Logos() {
-  const corte = Math.ceil(clientes.length / 2);
-  const filas = [clientes.slice(0, corte), clientes.slice(corte)];
+// Reparte los logos en filas parejas: 2 filas en pantallas grandes, 3 en celular.
+function filas(n) {
+  const base = Math.floor(clientes.length / n);
+  const extra = clientes.length % n; // las primeras filas reciben uno más
+  const out = [];
+  let i = 0;
+  for (let r = 0; r < n; r++) {
+    const cant = base + (r < extra ? 1 : 0);
+    out.push(clientes.slice(i, i + cant));
+    i += cant;
+  }
+  return out;
+}
+
+function Bloque({ n, clase }) {
   return (
-    <div className="logos">
-      {filas.map((fila, i) => (
+    <div className={'logos ' + clase}>
+      {filas(n).map((fila, i) => (
         <div className="row" key={i}>
           {fila.map((c) => (
             // eslint-disable-next-line @next/next/no-img-element
-            <img key={c.name} src={c.logo} alt={c.name} style={{ width: c.w * 0.5 }} loading="lazy" />
+            <img key={c.name} src={c.logo} alt={c.name} style={{ '--w': c.w }} loading="lazy" />
           ))}
         </div>
       ))}
     </div>
+  );
+}
+
+export default function Logos() {
+  return (
+    <>
+      <Bloque n={2} clase="only-desktop" />
+      <Bloque n={3} clase="only-mobile" />
+    </>
   );
 }

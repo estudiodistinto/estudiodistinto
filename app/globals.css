@@ -64,7 +64,15 @@ section.block{padding:clamp(56px,8vw,128px) var(--pad)}
 .logos{display:flex;flex-direction:column;align-items:center;gap:28px;width:100%}
 .logos .row{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:20px clamp(28px,4.2vw,72px)}
 .logos .cell{display:flex;align-items:center;justify-content:center}
-.logos img{max-width:100%;height:auto;object-fit:contain}
+.logos img{width:calc(var(--w) * 0.5px);max-width:100%;height:auto;object-fit:contain}
+.only-mobile{display:none}
+@media (max-width:640px){
+  .only-desktop{display:none}
+  .only-mobile{display:flex}
+  .logos{gap:26px}
+  .logos .row{flex-wrap:nowrap;gap:0 16px;justify-content:center}
+  .logos img{width:calc(var(--w) * 0.3px)}
+}
 .logos .name{font-size:18px;color:var(--gray)}
 
 /* servicios */
