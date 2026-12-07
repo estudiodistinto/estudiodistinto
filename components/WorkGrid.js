@@ -151,7 +151,7 @@ export default function WorkGrid({ trabajos }) {
               <button type="button" className="works-close" onClick={() => setAbierto(null)}>{lang === 'es' ? 'Cerrar' : 'Close'}</button>
               <div className="works-center-open">
                 <p className="works-meta">[{String(abierto + 1).padStart(2, '0')}] {abrirP.titulo}</p>
-                <p className="works-meta">{[abrirP.cliente, abrirP.servicio].filter(Boolean).join(' · ')}</p>
+                <p className="works-meta">{[abrirP.cliente !== abrirP.titulo ? abrirP.cliente : null, abrirP.servicio].filter(Boolean).join(' · ')}</p>
                 {textoDe(abrirP) && <p className="works-desc">{textoDe(abrirP)}</p>}
                 <button type="button" className="works-slide" onClick={() => setIdx((idx + 1) % total)} aria-label={lang === 'es' ? 'Siguiente imagen' : 'Next image'}>
                   {/* eslint-disable-next-line @next/next/no-img-element */}
