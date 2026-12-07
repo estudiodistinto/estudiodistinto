@@ -85,7 +85,6 @@ export default function Contacto() {
       <div className="direct">
         <a href={`mailto:${contacto.email}`}>{contacto.email}</a>
         <a href={contacto.instagramUrl} target="_blank" rel="noopener noreferrer">{contacto.instagram}</a>
-        <span>{contacto.telefono}</span>
       </div>
     </>
   );
