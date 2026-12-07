@@ -104,11 +104,11 @@ export default function Contacto() {
 
               {p.opciones && (
                 <span className="chips">
-                  {p.opciones.map((o) => (
+                  {p.opciones.map((o, idx) => (
                     <button
                       type="button"
                       key={o}
-                      className={'chip' + (valores[p.k] === o ? ' on' : '')}
+                      className={'chip' + (idx % 2 === 1 ? ' pill' : '') + (valores[p.k] === o ? ' on' : '')}
                       onClick={() => {
                         set(p.k, o);
                       }}
