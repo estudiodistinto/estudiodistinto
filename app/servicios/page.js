@@ -34,7 +34,7 @@ export default function Servicios() {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const n = items.length;
     setActivo(0);
-    const id = setInterval(() => setActivo((a) => ((a ?? -1) + 1) % n), 3800);
+    const id = setInterval(() => setActivo((a) => ((a ?? -1) + 1) % n), 3300);
     return () => clearInterval(id);
   }, [items.length]);
 
