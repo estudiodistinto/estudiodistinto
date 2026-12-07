@@ -30,7 +30,7 @@ export async function POST(req) {
   const { error } = await sb.from('contactos').insert({ nombre, email, mensaje });
   if (error) {
     console.error('Supabase contactos:', error.message);
-    return NextResponse.json({ error: 'db' }, { status: 500 });
+    return NextResponse.json({ error: 'db', detail: error.message }, { status: 500 });
   }
   return NextResponse.json({ ok: true });
 }
