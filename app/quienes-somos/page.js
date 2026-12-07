@@ -1,5 +1,5 @@
 'use client';
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { useLang } from '@/lib/lang';
 
 const personas = ['milena', 'shirly'];
@@ -7,9 +7,10 @@ const personas = ['milena', 'shirly'];
 export default function QuienesSomos() {
   const { t } = useLang();
   const [activa, setActiva] = useState(null);
+  const tipo = useRef('mouse');
 
   return (
-    <section className="about" onMouseLeave={() => setActiva(null)}>
+    <section className="about" onPointerLeave={(e) => e.pointerType === 'mouse' && setActiva(null)}>
       <div className="intro">
         <p className="body">{t.quienes.title}</p>
         <p className="body muted">{t.quienes.body}</p>
@@ -22,10 +23,11 @@ export default function QuienesSomos() {
             key={k}
             type="button"
             className={'fig' + (activa === k ? ' on' : '')}
-            onMouseEnter={() => setActiva(k)}
-            onFocus={() => setActiva(k)}
+            onPointerDown={(e) => { tipo.current = e.pointerType; }}
+            onPointerEnter={(e) => e.pointerType === 'mouse' && setActiva(k)}
+            onFocus={(e) => e.currentTarget.matches(':focus-visible') && setActiva(k)}
             onBlur={() => setActiva(null)}
-            onClick={() => setActiva(activa === k ? null : k)}
+            onClick={() => { if (tipo.current !== 'mouse') setActiva(activa === k ? null : k); }}
           >
             <span className="fig-text">
               <strong>{t.fundadoras[k].name}</strong>
