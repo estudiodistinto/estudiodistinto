@@ -140,8 +140,8 @@ section.block{padding:clamp(56px,8vw,128px) var(--pad)}
 }
 
 /* idioma: fijo en el margen inferior derecho */
-.lang{position:fixed;right:var(--pad);bottom:clamp(14px,2.4vh,26px);z-index:60;display:flex;gap:10px}
-.lang button{all:unset;cursor:pointer;font-size:12px;font-style:italic;font-weight:400;color:#A3A39B}
+.lang{position:fixed;right:calc(var(--pad) - 4px);bottom:clamp(14px,2.4vh,26px);z-index:60;display:flex;gap:10px}
+.lang button{all:unset;cursor:pointer;font-size:12px;font-style:italic;font-weight:400;color:#A3A39B;padding:2px 4px 2px 0;overflow:visible}
 .lang button[aria-pressed="true"]{color:var(--ink)}
 .lang button:focus-visible{outline:1px solid var(--ink);outline-offset:3px}
 
