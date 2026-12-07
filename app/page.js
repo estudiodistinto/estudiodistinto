@@ -5,7 +5,7 @@ export default function Home() {
     <section className="hero">
       <div className="hero-logo">
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/logo-anim.svg" alt="Estudio Distinto" />
+        <img src="/logo.svg" alt="Estudio Distinto" />
       </div>
       <p className="slogan">Yo veo el futuro, y es distinto.</p>
     </section>
