@@ -197,17 +197,8 @@ section.block{padding:clamp(56px,8vw,128px) var(--pad)}
 .fig-text strong{font-weight:500;color:var(--ink)}
 .fig.on .fig-text{opacity:1}
 
-/* landing: logo y frase se alternan de golpe, sin fundido */
+/* landing: logo fijo y frase chica abajo */
 :root{--rosa:#DC7FBE}
-.alt{position:relative;width:min(560px,80vw);height:200px}
-.alt>div{position:absolute;inset:0;display:grid;place-items:center}
-.alt .alt-a img{width:min(190px,44vw);display:block}
-.alt .phrase{display:block;width:min(520px,76vw);aspect-ratio:1596/222;background:var(--rosa);-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat}
-.alt .phrase-text{font-size:clamp(18px,2.2vw,26px);font-style:italic;color:var(--rosa)}
-.alt-a{animation:altA 2.4s steps(1,end) infinite}
-.alt-b{animation:altB 2.4s steps(1,end) infinite}
-@keyframes altA{0%{opacity:1}50%{opacity:0}100%{opacity:0}}
-@keyframes altB{0%{opacity:0}50%{opacity:1}100%{opacity:1}}
-@media (prefers-reduced-motion:reduce){.alt-a{animation:none;opacity:1}.alt-b{animation:none;opacity:0}}
-.fig .fig-text .firma{height:22px;width:auto;aspect-ratio:auto;object-fit:contain;align-self:center;margin-bottom:4px;display:block}
-.fig .fig-text .firma.shirly{height:32px}
+.slogan{position:absolute;left:0;right:0;bottom:clamp(64px,12vh,120px);display:flex;justify-content:center}
+.slogan .phrase{display:block;width:min(220px,56vw);aspect-ratio:1596/222;background:var(--rosa);-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat}
+.slogan .phrase-text{font-size:11px;font-style:italic;color:var(--rosa)}
