@@ -16,13 +16,20 @@ export default function Header() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const ref = useRef(null);
+  const desdeLogo = useRef(false); // abierto desde el logo de la home: queda abierto hasta volver a clickear
 
   // Se cierra con Esc, al hacer clic afuera o al cambiar de página.
   useEffect(() => setOpen(false), [pathname]);
+  // El logo de la home abre y cierra el mismo menú.
+  useEffect(() => {
+    const toggle = () => setOpen((o) => { desdeLogo.current = !o; return !o; });
+    window.addEventListener('ed:toggle-menu', toggle);
+    return () => window.removeEventListener('ed:toggle-menu', toggle);
+  }, []);
   useEffect(() => {
     if (!open) return;
     const onKey = (e) => e.key === 'Escape' && setOpen(false);
-    const onClick = (e) => ref.current && !ref.current.contains(e.target) && setOpen(false);
+    const onClick = (e) => !desdeLogo.current && ref.current && !ref.current.contains(e.target) && !(e.target.closest && e.target.closest('[data-menu-toggle]')) && setOpen(false);
     document.addEventListener('keydown', onKey);
     document.addEventListener('mousedown', onClick);
     return () => {
@@ -51,7 +58,7 @@ export default function Header() {
             className="menu-btn"
             aria-expanded={open}
             aria-controls="menu-list"
-            onClick={() => setOpen(!open)}
+            onClick={() => { desdeLogo.current = false; setOpen(!open); }}
           >
             {open ? t.nav.cerrar : t.nav.menu}
           </button>
