@@ -140,7 +140,7 @@ export default function WorkGrid({ trabajos }) {
           <div className="works-epi" aria-live="polite">
             {ver && (
               <>
-                <p className="works-meta">{[ver.titulo, ver.cliente, ver.servicio].filter(Boolean).join(' · ')}</p>
+                <p className="works-meta">{[ver.cliente || ver.titulo, ver.servicio].filter(Boolean).join(' · ')}</p>
                 {textoDe(ver) && <p className="works-epi-desc">{textoDe(ver)}</p>}
               </>
             )}
