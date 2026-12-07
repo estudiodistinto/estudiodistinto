@@ -1,5 +1,5 @@
 'use client';
-import { Suspense, useState } from 'react';
+import { Suspense, useEffect, useState } from 'react';
 import { useSearchParams } from 'next/navigation';
 import Link from 'next/link';
 import { useLang } from '@/lib/lang';
@@ -22,6 +22,7 @@ function Volver() {
 export default function WorkGrid({ trabajos }) {
   const { lang } = useLang();
   const [activo, setActivo] = useState(null);
+  const [idx, setIdx] = useState(0);
   const hay = trabajos && trabajos.length > 0;
   const items = hay
     ? trabajos
@@ -32,6 +33,23 @@ export default function WorkGrid({ trabajos }) {
         servicio: 'Servicio',
       }));
   const w = activo !== null ? items[activo] : null;
+  const slides = w ? ((Array.isArray(w.imagenes) && w.imagenes.length ? w.imagenes : [w.imagen_url]).filter(Boolean)) : [];
+  const total = slides.length;
+
+  // Al cambiar de proyecto, vuelve a la primera imagen y precarga las demás.
+  useEffect(() => {
+    setIdx(0);
+    slides.forEach((src) => { const im = new Image(); im.src = src; });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [activo]);
+
+  // Pasa sola cada unos segundos (si hay más de una imagen y no hay "reducir movimiento").
+  useEffect(() => {
+    if (total < 2) return;
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const t = setInterval(() => setIdx((i) => (i + 1) % total), 3200);
+    return () => clearInterval(t);
+  }, [activo, total, idx]);
   const descripcion = w && ((lang === 'es' ? w.descripcion_es : w.descripcion_en) || LOREM);
 
   return (
@@ -45,6 +63,13 @@ export default function WorkGrid({ trabajos }) {
             </p>
             <p className="works-meta">{[w.cliente, w.servicio].filter(Boolean).join(' · ')}</p>
             <p className="works-desc">{descripcion}</p>
+            {total > 0 && (
+              <button type="button" className="works-slide" onClick={() => setIdx((idx + 1) % total)} aria-label={lang === 'es' ? 'Siguiente imagen' : 'Next image'}>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={slides[idx % total]} alt={w.titulo || ''} />
+                {total > 1 && <span className="works-count">{String((idx % total) + 1).padStart(2, '0')} / {String(total).padStart(2, '0')}</span>}
+              </button>
+            )}
           </>
         )}
       </div>

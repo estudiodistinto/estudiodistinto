@@ -11,7 +11,7 @@ async function getTrabajos() {
   if (!sb) return [];
   const { data, error } = await sb
     .from('trabajos')
-    .select('id,titulo,cliente,servicio,descripcion_es,descripcion_en,imagen_url,orden')
+    .select('id,titulo,cliente,servicio,descripcion_es,descripcion_en,imagen_url,imagenes,orden')
     .eq('publicado', true)
     .order('orden', { ascending: true });
   if (error) {
