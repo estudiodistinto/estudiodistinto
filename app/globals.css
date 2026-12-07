@@ -82,7 +82,7 @@ section.block{padding:clamp(56px,8vw,128px) var(--pad)}
 
 /* contacto */
 .hp{position:absolute;left:-9999px;opacity:0;height:0;width:0}
-.direct{margin-top:clamp(28px,5vh,44px);display:flex;justify-content:center;gap:clamp(14px,2vw,28px);flex-wrap:wrap;font-size:10px;color:var(--gray)}
+.direct{margin-top:clamp(56px,10vh,88px);display:flex;justify-content:center;gap:clamp(14px,2vw,28px);flex-wrap:wrap;font-size:10px;color:var(--gray)}
 .direct a:hover{text-decoration:underline}
 
 /* footer */
