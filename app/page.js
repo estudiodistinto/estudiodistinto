@@ -25,8 +25,10 @@ export default function Home() {
         <div className="founders">
           {['milena', 'shirly'].map((k) => (
             <div className="founder" key={k}>
-              {/* Reemplazá este bloque por <img src="/milena.jpg" ... /> cuando tengan las fotos */}
-              <div className="photo">{t.fundadoras[k].name}</div>
+              <div className="photo">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={`/fundadoras/${k}.jpg`} alt={t.fundadoras[k].name} />
+              </div>
               <h3>{t.fundadoras[k].name}. {t.fundadoras[k].role}</h3>
               <p className="body muted">{t.fundadoras[k].text}</p>
             </div>
