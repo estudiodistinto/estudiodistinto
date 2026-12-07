@@ -1,61 +1,225 @@
 'use client';
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useLang } from '@/lib/lang';
 import { contacto } from '@/lib/i18n';
 
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+// Formulario "conversación": una frase por paso, se va completando de a una.
 export default function Contacto() {
   const { t } = useLang();
-  const [state, setState] = useState('idle'); // idle | sending | ok | error
+  const pasos = t.contacto.pasos;
+  const opcionesServicio = [...t.servicios.items.map((i) => i.n), t.contacto.pasos[3].otros];
+  const [valores, setValores] = useState({ servicio: [], otros: '' });
+  const [paso, setPaso] = useState(0);
+  const [error, setError] = useState('');
+  const [estado, setEstado] = useState('idle'); // idle | sending | ok | error
+  const inputRef = useRef(null);
 
-  async function onSubmit(e) {
-    e.preventDefault();
-    setState('sending');
-    const f = new FormData(e.currentTarget);
+  useEffect(() => {
+    inputRef.current?.focus({ preventScroll: true });
+  }, [paso]);
+
+  const set = (k, v) => setValores((x) => ({ ...x, [k]: v }));
+
+  function textoServicio() {
+    const otros = pasos[3].otros;
+    return valores.servicio
+      .map((s) => (s === otros && valores.otros.trim() ? `${otros}: ${valores.otros.trim()}` : s))
+      .join(', ');
+  }
+  function valorDe(p) {
+    if (p.k === 'servicio') return textoServicio();
+    return (valores[p.k] || '').trim();
+  }
+
+  function avanzar(saltear = false) {
+    const p = pasos[paso];
+    const v = valorDe(p);
+    setError('');
+    if (!saltear && !p.opcional && !v) return;
+    if (p.k === 'email' && !EMAIL_RE.test(v)) return setError(t.contacto.emailInvalido);
+    if (p.k === 'servicio' && !valores.servicio.length) return;
+    if (saltear) set(p.k, '');
+    setPaso(paso + 1);
+  }
+
+  async function enviar() {
+    const v = valorDe(pasos[5]);
+    if (!v) return;
+    setEstado('sending');
     try {
       const res = await fetch('/api/contacto', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(Object.fromEntries(f)),
+        body: JSON.stringify({
+          nombre: valorDe(pasos[0]),
+          email: valorDe(pasos[1]),
+          marca: valorDe(pasos[2]),
+          servicio: textoServicio(),
+          plazo: valorDe(pasos[4]),
+          mensaje: v,
+          web: valores.web || '',
+        }),
       });
       if (!res.ok) throw new Error('bad status');
-      e.currentTarget.reset();
-      setState('ok');
+      setEstado('ok');
     } catch {
-      setState('error');
+      setEstado('error');
     }
   }
 
-  return (
-    <section className="block">
-      <h1 className="title">{t.contacto.title}</h1>
-      <p className="lead muted" style={{ marginTop: 24, maxWidth: 800 }}>{t.contacto.lead}</p>
+  const onKey = (e) => {
+    if (e.key === 'Enter' && !e.shiftKey) {
+      e.preventDefault();
+      pasos[paso].area ? enviar() : avanzar();
+    }
+  };
 
-      <form className="form" onSubmit={onSubmit} style={{ marginTop: 56 }}>
-        <div className="field">
-          <label htmlFor="nombre">{t.contacto.nombre}</label>
-          <input id="nombre" name="nombre" required maxLength={120} autoComplete="name" />
-        </div>
-        <div className="field">
-          <label htmlFor="email">{t.contacto.email}</label>
-          <input id="email" name="email" type="email" required maxLength={200} autoComplete="email" />
-        </div>
-        <div className="field">
-          <label htmlFor="mensaje">{t.contacto.mensaje}</label>
-          <textarea id="mensaje" name="mensaje" required maxLength={4000} />
-        </div>
+  if (estado === 'ok') {
+    return (
+      <section className="contact">
+        <p className="sentence">{t.contacto.ok}</p>
+      </section>
+    );
+  }
+
+  return (
+    <section className="contact">
+      <div className="convo">
+        {pasos.slice(0, paso + 1).map((p, i) => {
+          const activo = i === paso;
+          const v = valorDe(p);
+          if (!activo) {
+            return (
+              <button type="button" key={p.k} className="sentence done" onClick={() => setPaso(i)}>
+                {p.pre} <span className="ans">{v || '—'}</span>
+                {p.post || ''}
+              </button>
+            );
+          }
+          return (
+            <div key={p.k} className="sentence active">
+              <span>{p.pre} </span>
+
+              {p.opciones && (
+                <span className="chips">
+                  {p.opciones.map((o) => (
+                    <button
+                      type="button"
+                      key={o}
+                      className={'chip' + (valores[p.k] === o ? ' on' : '')}
+                      onClick={() => {
+                        set(p.k, o);
+                      }}
+                    >
+                      {o}
+                    </button>
+                  ))}
+                </span>
+              )}
+
+              {p.k === 'servicio' && (
+                <span className="chips">
+                  {opcionesServicio.map((o) => {
+                    const on = valores.servicio.includes(o);
+                    return (
+                      <button
+                        type="button"
+                        key={o}
+                        className={'chip' + (on ? ' on' : '')}
+                        onClick={() =>
+                          set('servicio', on ? valores.servicio.filter((x) => x !== o) : [...valores.servicio, o])
+                        }
+                      >
+                        {o}
+                      </button>
+                    );
+                  })}
+                  {valores.servicio.includes(p.otros) && (
+                    <input
+                      ref={inputRef}
+                      className="fill"
+                      value={valores.otros}
+                      placeholder={p.otrosPh}
+                      maxLength={120}
+                      onChange={(e) => set('otros', e.target.value)}
+                      onKeyDown={onKey}
+                      style={{ width: Math.max(14, (valores.otros || p.otrosPh).length + 1) + 'ch' }}
+                    />
+                  )}
+                </span>
+              )}
+
+              {!p.opciones && p.k !== 'servicio' && !p.area && (
+                <input
+                  ref={inputRef}
+                  className="fill"
+                  type={p.k === 'email' ? 'email' : 'text'}
+                  value={valores[p.k] || ''}
+                  placeholder={p.ph}
+                  maxLength={200}
+                  autoComplete={p.k === 'nombre' ? 'name' : p.k === 'email' ? 'email' : 'off'}
+                  onChange={(e) => set(p.k, e.target.value)}
+                  onKeyDown={onKey}
+                  style={{ width: Math.max(10, (valores[p.k] || p.ph).length + 1) + 'ch' }}
+                />
+              )}
+              {p.area && (
+                <textarea
+                  ref={inputRef}
+                  className="fill area"
+                  value={valores[p.k] || ''}
+                  placeholder={p.ph}
+                  maxLength={4000}
+                  rows={3}
+                  onChange={(e) => set(p.k, e.target.value)}
+                  onKeyDown={onKey}
+                />
+              )}
+              {p.post && !p.area ? <span>{p.post}</span> : null}
+
+              <div className="actions">
+                {p.area ? (
+                  <button type="button" className="go" onClick={enviar} disabled={estado === 'sending' || !valorDe(p)}>
+                    {estado === 'sending' ? t.contacto.enviando : t.contacto.enviar} ↗
+                  </button>
+                ) : (
+                  <button
+                    type="button"
+                    className="go"
+                    onClick={() => avanzar()}
+                    disabled={
+                      p.k === 'servicio' ? !valores.servicio.length : p.opciones ? !valores[p.k] : !p.opcional && !valorDe(p)
+                    }
+                  >
+                    {t.contacto.siguiente} →
+                  </button>
+                )}
+                {p.opcional && (
+                  <button type="button" className="go skip" onClick={() => avanzar(true)}>
+                    {t.contacto.saltear}
+                  </button>
+                )}
+              </div>
+              {error && <p className="err">{error}</p>}
+              {estado === 'error' && p.area && <p className="err">{t.contacto.error}</p>}
+            </div>
+          );
+        })}
+
         {/* campo trampa para bots: las personas no lo ven */}
-        <input className="hp" name="web" tabIndex={-1} autoComplete="off" aria-hidden="true" />
-        <button className="btn" type="submit" disabled={state === 'sending'}>
-          {state === 'sending' ? t.contacto.enviando : t.contacto.enviar}
-        </button>
-        <p className="status" role="status" aria-live="polite">
-          {state === 'ok' && t.contacto.ok}
-          {state === 'error' && t.contacto.error}
-        </p>
-      </form>
+        <input
+          className="hp"
+          name="web"
+          tabIndex={-1}
+          autoComplete="off"
+          aria-hidden="true"
+          onChange={(e) => set('web', e.target.value)}
+        />
+      </div>
 
       <div className="direct">
-        <p className="label">{t.contacto.directo}</p>
         <a href={`mailto:${contacto.email}`}>{contacto.email}</a>
         <a href={contacto.instagramUrl} target="_blank" rel="noopener noreferrer">{contacto.instagram}</a>
         <span>{contacto.telefono}</span>

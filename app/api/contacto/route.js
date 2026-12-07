@@ -17,6 +17,9 @@ export async function POST(req) {
   const nombre = clean(body.nombre, 120);
   const email = clean(body.email, 200);
   const mensaje = clean(body.mensaje, 4000);
+  const marca = clean(body.marca, 200) || null;
+  const servicio = clean(body.servicio, 400) || null;
+  const plazo = clean(body.plazo, 100) || null;
   if (!nombre || !mensaje || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
     return NextResponse.json({ error: 'invalid' }, { status: 422 });
   }
@@ -27,7 +30,7 @@ export async function POST(req) {
     return NextResponse.json({ error: 'not configured' }, { status: 503 });
   }
 
-  const { error } = await sb.from('contactos').insert({ nombre, email, mensaje });
+  const { error } = await sb.from('contactos').insert({ nombre, email, mensaje, marca, servicio, plazo });
   if (error) {
     console.error('Supabase contactos:', error.message);
     return NextResponse.json({ error: 'db' }, { status: 500 });
