@@ -103,6 +103,7 @@ export default function Contacto() {
 
   return (
     <section className="contact">
+      <p className="body contact-title">{t.contacto.titulo}</p>
       <div className="convo-wrap">
       <div className="convo">
         {pasos.slice(0, paso + 1).map((p, i) => {

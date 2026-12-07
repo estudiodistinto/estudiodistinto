@@ -170,6 +170,7 @@ section.block{padding:clamp(56px,8vw,128px) var(--pad)}
 
 /* contacto: conversación paso a paso */
 .contact{position:relative;min-height:calc(100svh - var(--header-h));display:flex;flex-direction:column;align-items:center;text-align:center;padding:40px var(--pad) clamp(56px,9vh,80px)}
+.contact-title{margin-top:clamp(8px,4vh,40px)}
 .convo-wrap{flex:1;width:100%;display:flex;align-items:center;justify-content:center;padding-bottom:24px}
 .contact-clients{width:100%}
 .convo{display:flex;flex-direction:column;align-items:center;gap:14px;width:min(560px,100%)}
