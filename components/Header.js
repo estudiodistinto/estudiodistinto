@@ -1,7 +1,7 @@
 'use client';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useLang } from '@/lib/lang';
 
 const links = [
@@ -16,39 +16,67 @@ export default function Header() {
   const { lang, setLang, t } = useLang();
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
+  const ref = useRef(null);
+
+  // Se cierra con Esc, al hacer clic afuera o al cambiar de página.
+  useEffect(() => setOpen(false), [pathname]);
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e) => e.key === 'Escape' && setOpen(false);
+    const onClick = (e) => ref.current && !ref.current.contains(e.target) && setOpen(false);
+    document.addEventListener('keydown', onKey);
+    document.addEventListener('mousedown', onClick);
+    return () => {
+      document.removeEventListener('keydown', onKey);
+      document.removeEventListener('mousedown', onClick);
+    };
+  }, [open]);
 
   return (
-    <header className="header">
-      <Link
-        href="/"
-        className="logo"
-        aria-label="Estudio Distinto"
-        onClick={() => setOpen(false)}
-        style={pathname === '/' ? { visibility: 'hidden' } : undefined}
-        tabIndex={pathname === '/' ? -1 : undefined}
-      >
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/logo.svg" alt="Estudio Distinto" />
-      </Link>
-      <button className="burger" aria-expanded={open} aria-controls="nav" onClick={() => setOpen(!open)}>
-        {t.nav.menu}
-      </button>
-      <nav id="nav" className={'nav' + (open ? ' open' : '')} aria-label="Principal">
-        {links.map((l) => (
-          <Link
-            key={l.href}
-            href={l.href}
-            aria-current={pathname === l.href ? 'page' : undefined}
-            onClick={() => setOpen(false)}
+    <>
+      <header className="header">
+        <Link
+          href="/"
+          className="logo"
+          aria-label="Estudio Distinto"
+          style={pathname === '/' ? { visibility: 'hidden' } : undefined}
+          tabIndex={pathname === '/' ? -1 : undefined}
+        >
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/logo.svg" alt="Estudio Distinto" />
+        </Link>
+
+        <div className="menu" ref={ref}>
+          <button
+            type="button"
+            className="menu-btn"
+            aria-expanded={open}
+            aria-controls="menu-list"
+            onClick={() => setOpen(!open)}
           >
-            {t.nav[l.key]}
-          </Link>
-        ))}
-        <div className="lang" role="group" aria-label="Idioma / Language">
-          <button aria-pressed={lang === 'es'} onClick={() => setLang('es')}>ES</button>
-          <button aria-pressed={lang === 'en'} onClick={() => setLang('en')}>EN</button>
+            {open ? t.nav.cerrar : t.nav.menu}
+          </button>
+          <nav id="menu-list" className={'fan' + (open ? ' open' : '')} aria-label="Principal">
+            {links.map((l, i) => (
+              <Link
+                key={l.href}
+                href={l.href}
+                style={{ '--i': i }}
+                className={pathname === l.href ? 'current' : undefined}
+                aria-current={pathname === l.href ? 'page' : undefined}
+                tabIndex={open ? undefined : -1}
+              >
+                {t.nav[l.key]}
+              </Link>
+            ))}
+          </nav>
         </div>
-      </nav>
-    </header>
+      </header>
+
+      <div className="lang" role="group" aria-label="Idioma / Language">
+        <button aria-pressed={lang === 'es'} onClick={() => setLang('es')}>ES</button>
+        <button aria-pressed={lang === 'en'} onClick={() => setLang('en')}>EN</button>
+      </div>
+    </>
   );
 }
