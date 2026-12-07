@@ -21,8 +21,10 @@ function Bloque({ n, clase }) {
       {filas(n).map((fila, i) => (
         <div className="row" key={i}>
           {fila.map((c) => (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img key={c.name} src={c.logo} alt={c.name} style={{ '--w': c.w }} loading="lazy" />
+            <div className="box" key={c.name}>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={c.logo} alt={c.name} loading="lazy" />
+            </div>
           ))}
         </div>
       ))}
