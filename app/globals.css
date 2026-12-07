@@ -200,5 +200,5 @@ section.block{padding:clamp(56px,8vw,128px) var(--pad)}
 /* landing: logo fijo y frase chica abajo */
 :root{--rosa:#DC7FBE}
 .slogan{position:absolute;left:0;right:0;bottom:clamp(64px,12vh,120px);display:flex;justify-content:center}
-.slogan .phrase{display:block;width:min(220px,56vw);aspect-ratio:1596/222;background:var(--rosa);-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat}
-.slogan .phrase-text{font-size:11px;font-style:italic;color:var(--rosa)}
+.slogan .phrase{display:block;width:min(308px,78vw);aspect-ratio:1596/222;background:var(--rosa);-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat}
+.slogan .phrase-text{font-size:15px;font-style:italic;color:var(--rosa)}
