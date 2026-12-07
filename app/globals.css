@@ -27,7 +27,7 @@ section.block{padding:clamp(56px,8vw,128px) var(--pad)}
 
 /* header fijo */
 .header{position:fixed;inset:0 0 auto 0;height:var(--header-h);background:rgba(255,255,255,.92);backdrop-filter:blur(8px);z-index:50;display:flex;align-items:center;justify-content:space-between;padding:0 var(--pad)}
-.header .logo img{height:34px;width:auto}
+.header .logo img{height:41px;width:auto}
 
 /* hero (landing: logo + logos de clientes, todo en una pantalla) */
 .hero{position:relative;height:calc(100svh - var(--header-h));min-height:420px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(40px,8vh,80px);padding:0 var(--pad)}
