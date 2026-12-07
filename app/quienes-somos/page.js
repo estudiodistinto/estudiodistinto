@@ -14,7 +14,6 @@ export default function QuienesSomos() {
       <div className="intro">
         <p className="body">{t.quienes.title}</p>
         <p className="body muted">{t.quienes.body}</p>
-        <p className="body" style={{ marginTop: 20 }}>{t.fundadoras.intro}</p>
       </div>
 
       <div className="duo">
