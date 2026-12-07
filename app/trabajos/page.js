@@ -4,7 +4,7 @@ import { supabasePublic } from '@/lib/supabase';
 // Se vuelve a leer de Supabase cada 60 segundos: subís un trabajo y aparece solo.
 export const revalidate = 60;
 
-export const metadata = { title: 'Trabajos · Estudio Distinto' };
+export const metadata = { title: 'Proyectos · Estudio Distinto' };
 
 async function getTrabajos() {
   const sb = supabasePublic();
