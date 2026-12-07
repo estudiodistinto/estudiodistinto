@@ -5,7 +5,7 @@ import { useState } from 'react';
 import { useLang } from '@/lib/lang';
 
 const links = [
-  { href: '/', key: 'inicio' },
+  { href: '/quienes-somos', key: 'quienes' },
   { href: '/servicios', key: 'servicios' },
   { href: '/trabajos', key: 'trabajos' },
   { href: '/contacto', key: 'contacto' },
