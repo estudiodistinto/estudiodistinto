@@ -78,7 +78,7 @@ export default function WorkGrid({ trabajos }) {
   );
   const pos = useMemo(() => disponer(piezas.length), [piezas.length]);
 
-  const textoDe = (p) => (lang === 'es' ? p.descripcion_es : p.descripcion_en) || LOREM;
+  const textoDe = (p) => (lang === 'es' ? p.descripcion_es : p.descripcion_en) || "";
   const ver = hover !== null ? proyectos[hover] : null;
 
   const abrirP = abierto !== null ? proyectos[abierto] : null;
@@ -141,7 +141,7 @@ export default function WorkGrid({ trabajos }) {
             {ver && (
               <>
                 <p className="works-meta">{[ver.titulo, ver.cliente, ver.servicio].filter(Boolean).join(' · ')}</p>
-                <p className="works-epi-desc">{textoDe(ver)}</p>
+                {textoDe(ver) && <p className="works-epi-desc">{textoDe(ver)}</p>}
               </>
             )}
           </div>
@@ -152,7 +152,7 @@ export default function WorkGrid({ trabajos }) {
               <div className="works-center-open">
                 <p className="works-meta">[{String(abierto + 1).padStart(2, '0')}] {abrirP.titulo}</p>
                 <p className="works-meta">{[abrirP.cliente, abrirP.servicio].filter(Boolean).join(' · ')}</p>
-                <p className="works-desc">{textoDe(abrirP)}</p>
+                {textoDe(abrirP) && <p className="works-desc">{textoDe(abrirP)}</p>}
                 <button type="button" className="works-slide" onClick={() => setIdx((idx + 1) % total)} aria-label={lang === 'es' ? 'Siguiente imagen' : 'Next image'}>
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img src={slides[idx % total]} alt={abrirP.titulo || ''} />
