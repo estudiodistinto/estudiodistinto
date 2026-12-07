@@ -24,8 +24,6 @@ async function getTrabajos() {
 export default async function Trabajos() {
   const trabajos = await getTrabajos();
   return (
-    <section className="block">
-      <WorkGrid trabajos={trabajos} />
-    </section>
+    <WorkGrid trabajos={trabajos} />
   );
 }
