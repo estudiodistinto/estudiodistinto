@@ -143,20 +143,22 @@ section.block{padding:clamp(56px,8vw,128px) var(--pad)}
 
 /* trabajos: página en blanco, texto al centro y tira de miniaturas numeradas a la derecha */
 .works{position:relative;min-height:calc(100svh - var(--header-h))}
-.works-center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:4px;padding:0 calc(var(--pad) + 80px) 0 var(--pad)}
+.works-center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:4px;padding:0 calc(var(--pad) + 170px) 0 var(--pad)}
 .works-meta{font-size:clamp(10px,0.75vw,12px);line-height:1.5}
 .works-desc{max-width:420px;margin-top:14px;font-size:clamp(9px,0.7vw,11px);line-height:1.5;color:var(--gray)}
-.strip{list-style:none;margin:0;padding:0;position:absolute;right:var(--pad);top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:5px}
+.strip{list-style:none;margin:0;padding:6px 6px 6px 0;position:absolute;right:calc(var(--pad) - 6px);top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:8px;max-height:calc(100svh - var(--header-h) - 40px);overflow-y:auto;scrollbar-width:none}
+.strip::-webkit-scrollbar{display:none}
 .thumb{all:unset;cursor:pointer;display:flex;align-items:center;justify-content:flex-end;gap:6px}
 .thumb .n{font-size:8px;color:var(--gray);opacity:0;transition:opacity .15s}
-.thumb .img{width:30px;height:30px;background:var(--soft);overflow:hidden;display:block;transition:transform .15s}
+.thumb .img{width:90px;height:90px;background:var(--soft);overflow:hidden;display:block;transition:transform .15s}
 .thumb .img img{width:100%;height:100%;object-fit:cover}
 .thumb:hover .n,.thumb:focus-visible .n,.thumb.on .n{opacity:1}
 .thumb.on .img{transform:scale(1.15);outline:1px solid var(--ink)}
 @media (max-width:700px){
   .works-center{padding:0 var(--pad) 90px}
-  .strip{top:auto;bottom:24px;left:var(--pad);right:var(--pad);transform:none;flex-direction:row;overflow-x:auto;justify-content:center;gap:6px}
+  .strip{top:auto;bottom:24px;left:var(--pad);right:var(--pad);transform:none;flex-direction:row;overflow-x:auto;overflow-y:hidden;max-height:none;justify-content:safe center;gap:8px;padding:0}
   .thumb{flex-direction:column;align-items:center}
   .thumb .n{display:none}
-  .thumb .img{width:24px;height:24px}
+  .thumb .img{width:72px;height:72px}
+  .works-center{padding-bottom:130px}
 }
