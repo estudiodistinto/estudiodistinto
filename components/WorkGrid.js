@@ -125,7 +125,7 @@ export default function WorkGrid({ trabajos }) {
                 aria-label={tituloDe(proyectos[it.pi])}
               >
                 {esVideo(it.src) ? (
-                  <video src={it.src} autoPlay muted loop playsInline preload="auto" />
+                  <video src={it.src} autoPlay muted loop playsInline preload="auto" onEnded={(e) => { const v = e.currentTarget; v.currentTime = 0; v.play().catch(() => {}); }} />
                 ) : it.grupo && it.grupo.length > 1 ? (
                   <Rotador srcs={it.grupo} />
                 ) : (
@@ -152,7 +152,7 @@ export default function WorkGrid({ trabajos }) {
                 {textoDe(abrirP) && <p className="works-desc">{textoDe(abrirP)}</p>}
                 <button type="button" className="works-slide" onClick={() => setIdx((idx + 1) % total)} aria-label={lang === 'es' ? 'Siguiente imagen' : 'Next image'}>
                   {esVideo(slides[idx % total]) ? (
-                    <video key={slides[idx % total]} src={slides[idx % total]} autoPlay muted loop playsInline />
+                    <video key={slides[idx % total]} src={slides[idx % total]} autoPlay muted loop playsInline onEnded={(e) => { const v = e.currentTarget; v.currentTime = 0; v.play().catch(() => {}); }} />
                   ) : (
                     // eslint-disable-next-line @next/next/no-img-element
                     <img src={slides[idx % total]} alt={tituloDe(abrirP) || ''} />
