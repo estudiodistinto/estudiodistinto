@@ -267,3 +267,6 @@ body:has(.home-azul) .descriptor{color:rgba(255,255,255,.72)}
 @media (max-width:900px){
   .about{padding-top:max(28px,min(calc(50svh - var(--header-h)),calc(100svh - var(--header-h) - 470px)))}
 }
+
+/* home azul: el pie (© 2026…) en blanco */
+body:has(.home-azul) .footer{color:#fff}
