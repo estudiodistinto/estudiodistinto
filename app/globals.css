@@ -127,7 +127,7 @@ section.block{padding:clamp(56px,8vw,128px) var(--pad)}
 /* proyectos: fotos sueltas sobre la página; el texto del proyecto aparece en el centro */
 .works{position:relative;min-height:calc(100svh - var(--header-h))}
 .works-empty{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:clamp(10px,0.75vw,12px);color:var(--gray)}
-.works-field{--g:clamp(20px,3.6vw,64px);--w:calc((100% - 6 * var(--g)) / 7);display:flex;flex-wrap:wrap;align-items:flex-end;gap:calc(var(--g) + 20px) var(--g);margin:clamp(24px,6vh,64px) var(--pad) 0;padding-bottom:140px}
+.works-field{--g:clamp(20px,3.6vw,64px);--w:calc((100% - 6 * var(--g)) / 7);display:flex;flex-wrap:wrap;align-items:flex-end;gap:calc(var(--g) + 20px) var(--g);margin:clamp(48px,7vh,72px) var(--pad) 0;padding-bottom:140px}
 /* cada fila completa ocupa todo el ancho: la última pieza de la fila queda alineada al margen derecho; la última fila queda alineada a la izquierda */
 .works-field{justify-content:space-between}
 .works-field::after{content:'';flex:auto}
@@ -215,7 +215,7 @@ section.block{padding:clamp(56px,8vw,128px) var(--pad)}
 .go.skip{color:var(--gray);border-color:var(--gray)}
 .err{font-size:11px;color:#B3261E;margin-top:8px}
 .chip.pill{border-radius:999px;padding:4px 14px}
-.back{position:absolute;top:10px;left:var(--pad);font-size:12px;font-style:italic;z-index:2}
+.back{position:absolute;top:6px;left:var(--pad);font-size:12px;font-style:italic;z-index:2}
 .back:hover{text-decoration:underline}
 
 /* quiénes somos: fotos siempre visibles, el texto aparece al pasar por cada una */
