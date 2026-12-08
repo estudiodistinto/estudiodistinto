@@ -4,7 +4,7 @@ import { useSearchParams } from 'next/navigation';
 import Link from 'next/link';
 import { useLang } from '@/lib/lang';
 
-const esApaisada = (src) => /-h\.(jpe?g|png|webp)$/i.test(src || ''); // imágenes horizontales: ocupan dos columnas
+const esApaisada = (src) => /-h\.(jpe?g|png|webp|mp4|webm|mov)$/i.test(src || ''); // imágenes horizontales: ocupan dos columnas
 const esVideo = (src) => /\.(mp4|webm|mov)(\?|#|$)/i.test(src || '');
 
 function Volver() {
