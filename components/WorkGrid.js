@@ -122,12 +122,10 @@ export default function WorkGrid({ trabajos }) {
                 type="button"
                 className={'wk' + (esApaisada(it.src) ? ' wk-h' : '')}
                 onClick={() => setAbierto(it.pi)}
-                onMouseEnter={(e) => { const v = e.currentTarget.querySelector('video'); if (v) v.play().catch(() => {}); }}
-                onMouseLeave={(e) => { const v = e.currentTarget.querySelector('video'); if (v) { v.pause(); v.currentTime = 0.1; } }}
                 aria-label={tituloDe(proyectos[it.pi])}
               >
                 {esVideo(it.src) ? (
-                  <video src={it.src + '#t=0.1'} muted loop playsInline preload="metadata" data-touch-autoplay="" />
+                  <video src={it.src} autoPlay muted loop playsInline preload="auto" />
                 ) : it.grupo && it.grupo.length > 1 ? (
                   <Rotador srcs={it.grupo} />
                 ) : (
