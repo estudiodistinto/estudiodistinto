@@ -33,6 +33,17 @@ export default function WorkGrid({ trabajos }) {
       }).sort((a, b) => a.k - b.k || a.pi - b.pi), // se alternan los proyectos para que se mezclen
     [proyectos]
   );
+  // las verticales van de a pares: una apaisada nunca deja una vertical sola en su fila (en celular, dos columnas)
+  const orden = useMemo(() => {
+    const out = [], espera = [];
+    let n = 0;
+    for (const it of piezas) {
+      if (esApaisada(it.src)) { if (n % 2) espera.push(it); else out.push(it); continue; }
+      out.push(it); n++;
+      if (n % 2 === 0) while (espera.length) out.push(espera.shift());
+    }
+    return out.concat(espera);
+  }, [piezas]);
 
   const servicioDe = (p) => (lang === 'es' ? p.servicio : p.servicio_en || p.servicio);
   const textoDe = (p) => (lang === 'es' ? p.descripcion_es : p.descripcion_en) || "";
@@ -80,7 +91,7 @@ export default function WorkGrid({ trabajos }) {
       ) : (
         <>
           <div className="works-field">
-            {piezas.map((it, i) => (
+            {orden.map((it, i) => (
               <button
                 key={it.src}
                 type="button"
