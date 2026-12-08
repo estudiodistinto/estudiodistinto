@@ -23,7 +23,7 @@ function Bloque({ n, clase }) {
           {fila.map((c) => (
             <div className="box" key={c.name}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={c.logo} alt={c.name} loading="lazy" style={c.s || c.dx ? { ...(c.s ? { width: `${c.s * 100}%`, height: `${c.s * 100}%` } : {}), ...(c.dx ? { transform: `translateX(${c.dx * 100}%)` } : {}) } : undefined} />
+              <img src={c.logo} alt={c.name} loading="lazy" style={c.s || c.dx || c.mdx ? { ...(c.mdx ? { '--mdx': c.mdx } : {}), ...(c.s ? { width: `${c.s * 100}%`, height: `${c.s * 100}%` } : {}), ...(c.dx ? { transform: `translateX(${c.dx * 100}%)` } : {}) } : undefined} />
             </div>
           ))}
         </div>
