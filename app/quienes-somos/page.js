@@ -40,7 +40,7 @@ export default function QuienesSomos() {
             <img src={`/fundadoras/${k}.jpg`} alt={t.fundadoras[k].name} />
           </button>
         ))}
-        {!visto && <p className="fig-hint">{t.fundadoras.hint}</p>}
+        {!visto && <p className="fig-hint"><span>{t.fundadoras.hint}</span></p>}
       </div>
     </section>
   );

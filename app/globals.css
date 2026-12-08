@@ -321,5 +321,6 @@ body:has(.home-azul) .go.skip{color:rgba(255,255,255,.85);border-color:rgba(255,
 .about .duo{position:relative}
 .fig-hint{display:none}
 @media (hover:none){
-  .fig-hint{display:block;position:absolute;left:0;right:0;top:calc(100% + 10px);margin:0;text-align:center;font-size:11px;font-style:italic;color:var(--gray);pointer-events:none}
+  .fig-hint{display:block;position:absolute;left:0;right:0;top:calc(100% + 10px);margin:0;text-align:center;font-size:9.4px;font-style:italic;color:var(--gray);pointer-events:none}
+  .fig-hint span{border-bottom:1px solid var(--gray);padding-bottom:1px}
 }
