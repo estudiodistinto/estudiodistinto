@@ -4,6 +4,7 @@ import { useSearchParams } from 'next/navigation';
 import Link from 'next/link';
 import { useLang } from '@/lib/lang';
 
+const esApaisada = (src) => /-h\.(jpe?g|png|webp)$/i.test(src || ''); // imágenes horizontales: ocupan dos columnas
 const esVideo = (src) => /\.(mp4|webm|mov)(\?|#|$)/i.test(src || '');
 
 function Volver() {
@@ -83,7 +84,7 @@ export default function WorkGrid({ trabajos }) {
               <button
                 key={it.src}
                 type="button"
-                className="wk"
+                className={'wk' + (esApaisada(it.src) ? ' wk-h' : '')}
                 onClick={() => setAbierto(it.pi)}
                 onMouseEnter={(e) => { const v = e.currentTarget.querySelector('video'); if (v) v.play().catch(() => {}); }}
                 onMouseLeave={(e) => { const v = e.currentTarget.querySelector('video'); if (v) { v.pause(); v.currentTime = 0.1; } }}
