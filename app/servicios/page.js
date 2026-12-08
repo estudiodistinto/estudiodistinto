@@ -34,8 +34,13 @@ export default function Servicios() {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const n = items.length;
     setActivo(0);
-    const id = setInterval(() => setActivo((a) => ((a ?? -1) + 1) % n), 3300);
-    return () => clearInterval(id);
+    // el primer salto llega enseguida para que se note que es dinámico; después sigue a ritmo tranquilo
+    let id;
+    const primero = setTimeout(() => {
+      setActivo((a) => ((a ?? -1) + 1) % n);
+      id = setInterval(() => setActivo((a) => ((a ?? -1) + 1) % n), 3300);
+    }, 1000);
+    return () => { clearTimeout(primero); clearInterval(id); };
   }, [items.length]);
 
   return (
