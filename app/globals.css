@@ -313,3 +313,6 @@ body:has(.home-azul) .go.skip{color:rgba(255,255,255,.85);border-color:rgba(255,
 
 /* Definición del home: líneas parejas, sin palabra suelta al final */
 .descriptor.definicion{text-wrap:balance}
+
+/* Contacto mobile: menos aire entre la caja de logos y mail/Instagram (la caja baja) */
+@media (max-width:640px){.contact .direct{margin-top:30px}}
