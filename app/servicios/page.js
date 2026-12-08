@@ -1,6 +1,6 @@
 'use client';
 import Link from 'next/link';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useLang } from '@/lib/lang';
 
 // Lista centrada: al pasar el mouse sobre un servicio los demás se atenúan y abajo
@@ -27,19 +27,23 @@ export default function Servicios() {
   const [activo, setActivo] = useState(null);
   const items = t.servicios.items;
 
-  // En pantallas táctiles no hay hover: la birome recorre los servicios sola, despacio.
-  // Cualquier servicio se puede tocar para entrar.
+  // Al entrar, la birome circula enseguida "Consultoría de marca" (en cualquier dispositivo) para que se entienda que es dinámico.
+  // En pantallas táctiles no hay hover: después recorre los servicios sola. En compu se apaga si no movés el mouse y queda a tu mando.
+  const interactuo = useRef(false);
   useEffect(() => {
-    if (!window.matchMedia('(hover: none)').matches) return;
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const tactil = window.matchMedia('(hover: none)').matches;
     const n = items.length;
     setActivo(0);
-    // el primer salto llega enseguida para que se note que es dinámico; después sigue a ritmo tranquilo
     let id;
     const primero = setTimeout(() => {
-      setActivo((a) => ((a ?? -1) + 1) % n);
-      id = setInterval(() => setActivo((a) => ((a ?? -1) + 1) % n), 3300);
-    }, 1000);
+      if (tactil) {
+        setActivo((a) => ((a ?? -1) + 1) % n);
+        id = setInterval(() => setActivo((a) => ((a ?? -1) + 1) % n), 3300);
+      } else if (!interactuo.current) {
+        setActivo(null);
+      }
+    }, tactil ? 1700 : 2600);
     return () => { clearTimeout(primero); clearInterval(id); };
   }, [items.length]);
 
@@ -53,7 +57,7 @@ export default function Servicios() {
             <Link
               href="/proyectos?from=servicios"
               className={activo === null ? '' : activo === i ? 'on' : 'off'}
-              onMouseEnter={() => setActivo(i)}
+              onMouseEnter={() => { interactuo.current = true; setActivo(i); }}
               onFocus={() => setActivo(i)}
               onBlur={() => { if (!window.matchMedia('(hover: none)').matches) setActivo(null); }}
             >
