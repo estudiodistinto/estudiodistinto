@@ -52,6 +52,7 @@ export default function Header() {
           <img src="/logo.svg" alt="Estudio Distinto" />
         </Link>
 
+        <div className="header-right">
         <div className="menu" ref={ref}>
           <button
             type="button"
@@ -76,6 +77,20 @@ export default function Header() {
               </Link>
             ))}
           </nav>
+        </div>
+        <a
+          className="ig-link"
+          href="https://instagram.com/estudio.distinto"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Instagram"
+        >
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
+            <rect x="3" y="3" width="18" height="18" rx="5" />
+            <circle cx="12" cy="12" r="4.2" />
+            <circle cx="17.2" cy="6.8" r="0.6" fill="currentColor" stroke="none" />
+          </svg>
+        </a>
         </div>
       </header>
 

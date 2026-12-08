@@ -160,6 +160,10 @@ section.block{padding:clamp(56px,8vw,128px) var(--pad)}
 .lang button:focus-visible{outline:1px solid var(--ink);outline-offset:3px}
 
 /* menú: "Menú" arriba a la derecha; al abrir, las opciones caen en diagonal como etiquetas */
+.header-right{display:flex;align-items:flex-start;gap:14px}
+.ig-link{display:flex;align-items:center;height:28px;color:var(--ink);transition:opacity .15s}
+.ig-link:hover{opacity:.5}
+.ig-link:focus-visible{outline:1px solid var(--ink);outline-offset:3px}
 .menu{position:relative;display:flex}
 .menu-btn{all:unset;cursor:pointer;font-size:13px;padding:5px 16px;border:1px solid var(--ink);line-height:1.2}
 .menu-btn:hover{background:var(--ink);color:var(--paper)}
