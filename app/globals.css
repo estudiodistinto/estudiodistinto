@@ -224,7 +224,7 @@ section.block{padding:clamp(56px,8vw,128px) var(--pad)}
 .fig .fig-text .firma.shirly{height:32px}
 /* servicios en celular: la descripción va justo debajo de la lista y 20% más grande */
 @media (max-width:700px){
-  .svcpage{justify-content:center}
+  .svcpage{justify-content:flex-start;padding-top:max(24px,min(calc(50svh - var(--header-h)),calc(100svh - var(--header-h) - 344px)));padding-bottom:40px}
   .svc-desc{position:static;transform:none;margin-top:36px;width:min(600px,88vw);font-size:clamp(10px,0.8vw,11px);min-height:9em}
 }
 /* quiénes somos: mismo tamaño de texto que los servicios */
