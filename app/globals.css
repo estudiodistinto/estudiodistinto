@@ -258,7 +258,7 @@ body:has(.home-azul) .descriptor{color:rgba(255,255,255,.72)}
   .about .intro{width:calc(var(--fig-w) + clamp(110px,10vw,170px) + var(--duo-gap))}
   .about .duo{padding-top:90px}
   .fig{position:relative}
-  .fig .fig-text{position:absolute;left:50%;bottom:calc(100% + 14px);transform:translateX(-50%);width:var(--fig-w);min-height:0;height:9em;justify-content:flex-start}
-  .fig .fig-text .firma.milena{height:22px;margin:9px 0 9px}
-  .fig .fig-text .firma.shirly{height:32px;margin:4px 0 4px}
+  .fig .fig-text{position:absolute;left:50%;bottom:calc(100% + 1.5em);transform:translateX(-50%);width:var(--fig-w);min-height:0;height:calc(36px + 3em + 2px);justify-content:flex-start;font-size:clamp(9px,0.75vw,10.8px)}
+  .fig .fig-text .firma.milena{height:20px;margin:8px 0 8px}
+  .fig .fig-text .firma.shirly{height:29px;margin:3.5px 0 3.5px}
 }
