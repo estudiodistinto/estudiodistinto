@@ -92,6 +92,7 @@ export default function Contacto() {
   if (estado === 'ok') {
     return (
       <section className="contact">
+        <span className="home-azul" hidden />
         <div className="convo-wrap">
           <p className="sentence">{t.contacto.ok}</p>
         </div>
@@ -102,6 +103,7 @@ export default function Contacto() {
 
   return (
     <section className="contact">
+      <span className="home-azul" hidden />
       <div className="convo-wrap">
       <div className="convo">
         <p className="body contact-title">{t.contacto.titulo}</p>

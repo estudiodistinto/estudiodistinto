@@ -114,13 +114,13 @@ section.block{padding:clamp(56px,8vw,128px) var(--pad)}
 .svc-title{position:absolute;top:clamp(24px,4vw,48px);left:50%;transform:translateX(-50%);font-size:10px}
 .svclist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;align-items:center;gap:0}
 .svclist a{font-size:clamp(10px,0.83vw,12px);letter-spacing:-0.01em;transition:color .15s;color:var(--ink)}
-.svclist a.off{color:#CFCFC8}
+.svclist a.off{color:var(--ink)}
 .svc-desc{position:static;margin-top:44px;width:min(560px,88vw);min-height:8em;font-size:11px;line-height:1.5;letter-spacing:0}
 
 /* trazo azul dibujado a mano alrededor del servicio activo */
 .svcitem{position:relative;display:inline-block;padding:2px 0}
 .scribble{position:absolute;left:-16px;right:-16px;top:-2px;bottom:-2px;width:calc(100% + 32px);height:calc(100% + 4px);pointer-events:none;overflow:visible}
-.scribble path{fill:none;stroke:#10069F;stroke-width:calc(1.1px*var(--w,1));vector-effect:non-scaling-stroke;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;opacity:0}
+.scribble path{fill:none;stroke:#10069F;stroke-width:calc(1.4px*var(--w,1));vector-effect:non-scaling-stroke;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;opacity:0}
 .scribble.on path{opacity:1;animation:dibujar var(--dur,1.1s) ease-in-out forwards}
 @keyframes dibujar{to{stroke-dashoffset:0}}
 
@@ -274,3 +274,24 @@ body:has(.home-azul) .footer{color:#fff}
 /* home: definición de "distinto" bajo el logo (siempre en español), chiquita como un detalle */
 .descriptor.definicion{width:min(540px,86vw);margin:-18px auto 0;font-size:clamp(9px,0.7vw,10.5px);line-height:1.3;text-align:center}
 .descriptor.definicion i{font-style:italic}
+
+/* home: en celular la definición no pasa del ancho del logo */
+@media (max-width:700px){.descriptor.definicion{width:min(190px,44vw)}}
+
+/* contacto: mismo azul que la home, logos y textos en blanco */
+body:has(.home-azul) .contact-clients .logos img{filter:brightness(0) invert(1)}
+body:has(.home-azul) .logos .name{color:#fff}
+body:has(.home-azul) .sentence.done{color:rgba(255,255,255,.65)}
+body:has(.home-azul) .sentence.done .ans{color:#fff;border-bottom-color:#fff}
+body:has(.home-azul) .sentence.done:hover{color:#fff}
+body:has(.home-azul) .fill{caret-color:#fff;color:#fff;border-bottom-color:#fff}
+body:has(.home-azul) .fill::placeholder{color:rgba(255,255,255,.5)}
+body:has(.home-azul) .fill.area{border-color:#fff}
+body:has(.home-azul) .chip{border-color:#fff;color:#fff}
+body:has(.home-azul) .chip:hover{background:rgba(255,255,255,.18)}
+body:has(.home-azul) .chip.on{background:#fff;color:#10069F}
+body:has(.home-azul) .go{border-bottom-color:#fff;color:#fff}
+body:has(.home-azul) .go.skip{color:rgba(255,255,255,.65);border-color:rgba(255,255,255,.65)}
+body:has(.home-azul) .err{color:#FFB4AB}
+body:has(.home-azul) .direct{color:#fff}
+body:has(.home-azul) .chip:focus-visible,body:has(.home-azul) .go:focus-visible{outline:1px solid #fff;outline-offset:3px}
