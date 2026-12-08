@@ -28,7 +28,7 @@ export default function Servicios() {
   const items = t.servicios.items;
 
   // Al entrar, la birome circula enseguida "Consultoría de marca" (en cualquier dispositivo) para que se entienda que es dinámico.
-  // En pantallas táctiles no hay hover: después recorre los servicios sola. En compu se apaga si no movés el mouse y queda a tu mando.
+  // Después recorre los servicios uno por uno, sola. En compu, apenas movés el mouse queda a tu mando (hover).
   const interactuo = useRef(false);
   useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -36,14 +36,15 @@ export default function Servicios() {
     const n = items.length;
     setActivo(0);
     let id;
+    const avanzar = () => {
+      // en compu, apenas movés el mouse la birome te cede el control
+      if (!tactil && interactuo.current) { clearInterval(id); return; }
+      setActivo((a) => ((a ?? -1) + 1) % n);
+    };
     const primero = setTimeout(() => {
-      if (tactil) {
-        setActivo((a) => ((a ?? -1) + 1) % n);
-        id = setInterval(() => setActivo((a) => ((a ?? -1) + 1) % n), 3300);
-      } else if (!interactuo.current) {
-        setActivo(null);
-      }
-    }, tactil ? 1700 : 2600);
+      avanzar();
+      id = setInterval(avanzar, 3300);
+    }, 1700);
     return () => { clearTimeout(primero); clearInterval(id); };
   }, [items.length]);
 
