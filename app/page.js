@@ -1,4 +1,5 @@
 'use client';
+import LogoAnimado from '@/components/LogoAnimado';
 // Landing: el logo se escribe solo, como con pluma, y la frase va abajo.
 export default function Home() {
   return (
@@ -12,8 +13,7 @@ export default function Home() {
           aria-label="Menú"
           onClick={() => window.dispatchEvent(new Event('ed:toggle-menu'))}
         >
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/logo.svg" alt="Estudio Distinto" />
+          <LogoAnimado />
         </button>
       </div>
       <p className="slogan">Yo veo el futuro, y es distinto.</p>
