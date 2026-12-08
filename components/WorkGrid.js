@@ -137,7 +137,6 @@ export default function WorkGrid({ trabajos }) {
                   <span>({String(i + 1).padStart(2, '0')}.)</span>
                   <span>{proyectos[it.pi].cliente || tituloDe(proyectos[it.pi])}</span>
                   <span>{servicioDe(proyectos[it.pi])}</span>
-                  {textoDe(proyectos[it.pi]) && <span className="wk-cap-d">{textoDe(proyectos[it.pi])}</span>}
                 </span>
               </button>
             ))}
