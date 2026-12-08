@@ -254,7 +254,7 @@ body:has(.home-azul) .descriptor{color:rgba(255,255,255,.72)}
 
 /* quiénes somos en desktop: fotos 15% más chicas; el texto arranca desde el centro de la pantalla (o más arriba si no entra) y las fotos quedan siempre pegadas abajo, sin scroll */
 @media (min-width:901px){
-  .about{--photo-w:clamp(94px,8.5vw,145px);box-sizing:border-box;height:calc(100svh - var(--header-h));min-height:0;padding-top:max(12px,min(calc(50svh - var(--header-h)),calc(100svh - var(--header-h) - 500px)));padding-bottom:40px}
+  .about{--photo-w:clamp(94px,8.5vw,145px);box-sizing:border-box;height:calc(100svh - var(--header-h));min-height:0;padding-top:max(12px,min(calc(34svh - var(--header-h)),calc(100svh - var(--header-h) - 266px - var(--photo-w) * 1.25)));padding-bottom:40px}
   .about .intro{width:calc(var(--fig-w) + clamp(110px,10vw,170px) + var(--duo-gap))}
   .about .duo{padding-top:90px}
   .fig{position:relative}
