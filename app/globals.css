@@ -232,3 +232,18 @@ section.block{padding:clamp(56px,8vw,128px) var(--pad)}
 
 /* cursor: mini círculo negro  */
 *,*::before,*::after{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16'%3E%3Ccircle cx='8' cy='8' r='6' fill='%23000'/%3E%3C/svg%3E") 8 8, auto !important}
+
+/* home invertido: fondo azul, logo y textos en blanco, chips blancos con letra negra (solo en la home) */
+body:has(.home-azul){background:#10069F;color:#fff}
+body:has(.home-azul) .header{background:transparent;backdrop-filter:none}
+body:has(.home-azul) .header .logo img,body:has(.home-azul) .hero-logo img{filter:brightness(0) invert(1)}
+body:has(.home-azul) .slogan{color:#fff}
+body:has(.home-azul) .menu-btn{border-color:#fff;color:#fff}
+body:has(.home-azul) .menu-btn:hover{background:#fff;color:#10069F}
+body:has(.home-azul) .menu-btn:focus-visible,body:has(.home-azul) .ig-link:focus-visible,body:has(.home-azul) .hero-logo-btn:focus-visible,body:has(.home-azul) .lang button:focus-visible{outline-color:#fff}
+body:has(.home-azul) .ig-link{color:#fff}
+body:has(.home-azul) .fan a{background:#fff;color:#000;border-color:#fff}
+body:has(.home-azul) .fan a.current,body:has(.home-azul) .fan a:hover{background:#000;color:#fff;border-color:#000}
+body:has(.home-azul) .lang button{color:#fff;opacity:.55}
+body:has(.home-azul) .lang button[aria-pressed="true"]{opacity:1}
+body:has(.home-azul) *,body:has(.home-azul) *::before,body:has(.home-azul) *::after{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16'%3E%3Ccircle cx='8' cy='8' r='6' fill='%23fff'/%3E%3C/svg%3E") 8 8, auto !important}

@@ -3,6 +3,7 @@
 export default function Home() {
   return (
     <section className="hero">
+      <span className="home-azul" hidden />
       <div className="hero-logo">
         <button
           type="button"
