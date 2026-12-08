@@ -270,3 +270,7 @@ body:has(.home-azul) .descriptor{color:rgba(255,255,255,.72)}
 
 /* home azul: el pie (© 2026…) en blanco */
 body:has(.home-azul) .footer{color:#fff}
+
+/* home: definición de "distinto" bajo el logo (siempre en español), chiquita como un detalle */
+.descriptor.definicion{width:min(540px,86vw);margin:-18px auto 0;font-size:clamp(9px,0.7vw,10.5px);line-height:1.3;text-align:center}
+.descriptor.definicion i{font-style:italic}
