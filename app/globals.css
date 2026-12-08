@@ -113,9 +113,9 @@ section.block{padding:clamp(56px,8vw,128px) var(--pad)}
 .svcpage{position:relative;min-height:calc(100svh - var(--header-h));display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:40px var(--pad) 90px}
 .svc-title{position:absolute;top:clamp(24px,4vw,48px);left:50%;transform:translateX(-50%);font-size:10px}
 .svclist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;align-items:center;gap:0}
-.svclist a{font-size:clamp(9px,0.75vw,11px);letter-spacing:-0.01em;transition:color .15s;color:var(--ink)}
+.svclist a{font-size:clamp(10px,0.83vw,12px);letter-spacing:-0.01em;transition:color .15s;color:var(--ink)}
 .svclist a.off{color:#CFCFC8}
-.svc-desc{position:static;margin-top:44px;width:min(560px,88vw);min-height:8em;font-size:10px;line-height:1.5;letter-spacing:0}
+.svc-desc{position:static;margin-top:44px;width:min(560px,88vw);min-height:8em;font-size:11px;line-height:1.5;letter-spacing:0}
 
 /* trazo azul dibujado a mano alrededor del servicio activo */
 .svcitem{position:relative;display:inline-block;padding:2px 0}
@@ -128,15 +128,15 @@ section.block{padding:clamp(56px,8vw,128px) var(--pad)}
 .works{position:relative;min-height:calc(100svh - var(--header-h))}
 .works-empty{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:clamp(10px,0.75vw,12px);color:var(--gray)}
 .works-field{--g:clamp(20px,3.6vw,64px);--w:calc((100% - 6 * var(--g)) / 7);display:flex;flex-wrap:wrap;align-items:flex-end;gap:calc(var(--g) + 20px) var(--g);margin:clamp(24px,6vh,64px) var(--pad) 0;padding-bottom:140px}
-.works-meta{font-size:clamp(10px,0.75vw,12px);line-height:1.5}
-.works-desc{max-width:420px;margin:14px auto 0;font-size:clamp(9px,0.7vw,11px);line-height:1.5;color:var(--gray)}
+.works-meta{font-size:clamp(11px,0.83vw,13px);line-height:1.5}
+.works-desc{max-width:420px;margin:14px auto 0;font-size:clamp(10px,0.77vw,12px);line-height:1.5;color:var(--gray)}
 .wk{all:unset;cursor:pointer;width:var(--w);display:flex;flex-direction:column;gap:7px;align-items:flex-start;transition:opacity .2s ease}
 .wk img,.wk video{display:block;width:100%;height:auto;aspect-ratio:1/1.414;object-fit:cover;background:var(--soft)}
 .wk-h{width:calc((var(--w) * 2 + var(--g)) * .7)}
 .wk-h img{aspect-ratio:1.79/1}
 .wk-n{font-size:9px;color:var(--gray);letter-spacing:.04em}
 .wk{position:relative}
-.wk-cap{display:none;position:absolute;left:0;right:0;top:calc(100% - 11px);flex-direction:column;align-items:center;text-align:center;font-size:clamp(9px,0.7vw,11px);line-height:1.35}
+.wk-cap{display:none;position:absolute;left:0;right:0;top:calc(100% - 11px);flex-direction:column;align-items:center;text-align:center;font-size:clamp(10px,0.77vw,12px);line-height:1.35}
 .wk-cap-d{margin-top:6px;color:var(--gray);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 @media (hover:hover){.wk:hover .wk-n,.wk:focus-visible .wk-n{visibility:hidden}.wk:hover .wk-cap,.wk:focus-visible .wk-cap{display:flex}}
 .wk:focus-visible{outline:1px solid var(--ink);outline-offset:4px}
@@ -228,7 +228,7 @@ section.block{padding:clamp(56px,8vw,128px) var(--pad)}
   .svc-desc{position:static;transform:none;margin-top:36px;width:min(600px,88vw);font-size:clamp(10px,0.8vw,11px);min-height:9em}
 }
 /* quiénes somos: mismo tamaño de texto que los servicios */
-.about .body,.fig-text{font-size:clamp(9px,0.75vw,11px)}
+.about .body,.fig-text{font-size:clamp(10px,0.83vw,12px)}
 
 /* cursor: mini círculo negro  */
 *,*::before,*::after{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16'%3E%3Ccircle cx='8' cy='8' r='6' fill='%23000'/%3E%3C/svg%3E") 8 8, auto !important}
@@ -251,3 +251,9 @@ body:has(.home-azul) *,body:has(.home-azul) *::before,body:has(.home-azul) *::af
 /* home: descriptor bajo el logo, eslogan más abajo */
 .descriptor{margin:-18px 0 0;text-align:center;font-size:13px;letter-spacing:-0.005em;color:#555}
 body:has(.home-azul) .descriptor{color:rgba(255,255,255,.72)}
+
+/* quiénes somos en desktop: fotos 15% más chicas y todo el contenido desde el centro de la pantalla hacia abajo */
+@media (min-width:901px){
+  .about{--photo-w:clamp(94px,8.5vw,145px);padding-top:calc(50svh - var(--header-h))}
+  .about .intro{width:calc(var(--fig-w) + clamp(110px,10vw,170px) + var(--duo-gap))}
+}
