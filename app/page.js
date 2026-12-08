@@ -18,8 +18,8 @@ export default function Home() {
           <img src="/logo.svg" alt="Estudio Distinto" />
         </button>
       </div>
-      <p className="descriptor">{t.descriptor}</p>
-      <p className="slogan">{t.slogan}</p>
+      <p className="descriptor">{t.slogan}</p>
+      <p className="slogan">{t.descriptor}</p>
     </section>
   );
 }
