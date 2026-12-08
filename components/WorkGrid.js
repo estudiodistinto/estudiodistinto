@@ -4,6 +4,8 @@ import { useSearchParams } from 'next/navigation';
 import Link from 'next/link';
 import { useLang } from '@/lib/lang';
 
+const esVideo = (src) => /\.(mp4|webm|mov)(\?|#|$)/i.test(src || '');
+
 function Volver() {
   const { lang } = useLang();
   const desde = useSearchParams().get('from');
@@ -37,6 +39,12 @@ export default function WorkGrid({ trabajos }) {
   const abrirP = abierto !== null ? proyectos[abierto] : null;
   const slides = abrirP ? (Array.isArray(abrirP.imagenes) && abrirP.imagenes.length ? abrirP.imagenes : [abrirP.imagen_url]).filter(Boolean) : [];
   const total = slides.length;
+
+  useEffect(() => {
+    // en pantallas táctiles no hay hover: los videos de la grilla se reproducen solos, sin sonido
+    if (typeof window === 'undefined' || !window.matchMedia('(hover: none)').matches) return;
+    document.querySelectorAll('.wk video').forEach((v) => v.play().catch(() => {}));
+  }, [piezas]);
 
   useEffect(() => {
     setIdx(0);
@@ -75,12 +83,18 @@ export default function WorkGrid({ trabajos }) {
               <button
                 key={it.src}
                 type="button"
-                className={'wk' + ('')}
+                className="wk"
                 onClick={() => setAbierto(it.pi)}
+                onMouseEnter={(e) => { const v = e.currentTarget.querySelector('video'); if (v) v.play().catch(() => {}); }}
+                onMouseLeave={(e) => { const v = e.currentTarget.querySelector('video'); if (v) { v.pause(); v.currentTime = 0.1; } }}
                 aria-label={proyectos[it.pi].titulo}
               >
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={it.src} alt="" loading="lazy" />
+                {esVideo(it.src) ? (
+                  <video src={it.src + '#t=0.1'} muted loop playsInline preload="metadata" data-touch-autoplay="" />
+                ) : (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img src={it.src} alt="" loading="lazy" />
+                )}
                 <span className="wk-n">{String(i + 1).padStart(2, '0')}.</span>
                 <span className="wk-cap">
                   <span>({String(i + 1).padStart(2, '0')}.)</span>
@@ -100,8 +114,12 @@ export default function WorkGrid({ trabajos }) {
                 <p className="works-meta">{[abrirP.cliente !== abrirP.titulo ? abrirP.cliente : null, servicioDe(abrirP)].filter(Boolean).join(' · ')}</p>
                 {textoDe(abrirP) && <p className="works-desc">{textoDe(abrirP)}</p>}
                 <button type="button" className="works-slide" onClick={() => setIdx((idx + 1) % total)} aria-label={lang === 'es' ? 'Siguiente imagen' : 'Next image'}>
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={slides[idx % total]} alt={abrirP.titulo || ''} />
+                  {esVideo(slides[idx % total]) ? (
+                    <video key={slides[idx % total]} src={slides[idx % total]} autoPlay muted loop playsInline />
+                  ) : (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img src={slides[idx % total]} alt={abrirP.titulo || ''} />
+                  )}
                   {total > 1 && <span className="works-count">{String((idx % total) + 1).padStart(2, '0')} / {String(total).padStart(2, '0')}</span>}
                 </button>
               </div>
