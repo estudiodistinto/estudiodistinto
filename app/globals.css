@@ -276,7 +276,7 @@ body:has(.home-azul) .footer{color:#fff}
 .descriptor.definicion i{font-style:italic}
 
 /* home: en celular la definición no pasa del ancho del logo */
-@media (max-width:700px){.descriptor.definicion{width:min(190px,44vw)}}
+@media (max-width:700px){.descriptor.definicion{width:min(215px,58vw);font-size:8.5px}}
 
 /* contacto: mismo azul que la home, logos y textos en blanco */
 body:has(.home-azul) .contact-clients .logos img{filter:brightness(0) invert(1)}
