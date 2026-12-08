@@ -6,7 +6,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 :root{
   --ink:#161613; --paper:#FFFFFF; --soft:#EFEFE6; --gray:#6C6C64; --line:rgba(22,22,19,.14);
   --pad:clamp(20px,6.7vw,128px);
-  --header-h:76px; --cafe:#503B2E;
+  --header-h:76px; --cafe:#B09800;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -171,17 +171,17 @@ section.block{padding:clamp(56px,8vw,128px) var(--pad)}
 .fan{position:absolute;top:calc(100% + 10px);right:0;display:flex;flex-direction:column;align-items:flex-end;pointer-events:none}
 .fan a{
   --r:calc(var(--i) * 1.7deg - 2deg);
-  background:var(--cafe);color:#fff;border:1px solid var(--cafe);padding:5px 16px;font-size:13px;white-space:nowrap;line-height:1.2;
+  background:var(--cafe);color:var(--ink);border:1px solid var(--cafe);padding:5px 16px;font-size:13px;white-space:nowrap;line-height:1.2;
   margin-top:-1px;
   transform-origin:100% 0;
   transform:translate(calc(var(--i) * -16px), -10px) rotate(var(--r));
   opacity:0;transition:opacity .22s ease, transform .3s ease;transition-delay:calc(var(--i) * 45ms);
 }
 .fan a:nth-child(even){border-radius:999px;padding-left:20px;padding-right:20px}
-.fan a.current{background:var(--paper);color:var(--cafe)}
+.fan a.current{background:var(--paper);color:var(--ink)}
 .fan.open{pointer-events:auto}
 .fan.open a{opacity:1;transform:translate(calc(var(--i) * -16px), 0) rotate(var(--r))}
-.fan a:hover{background:var(--paper);color:var(--cafe)}
+.fan a:hover{background:var(--paper);color:var(--ink)}
 
 /* contacto: conversación paso a paso */
 .contact{position:relative;min-height:calc(100svh - var(--header-h));display:flex;flex-direction:column;align-items:center;text-align:center;padding:40px var(--pad) clamp(56px,9vh,80px)}
@@ -242,8 +242,8 @@ body:has(.home-azul) .menu-btn{border-color:#fff;color:#fff}
 body:has(.home-azul) .menu-btn:hover{background:#fff;color:#10069F}
 body:has(.home-azul) .menu-btn:focus-visible,body:has(.home-azul) .ig-link:focus-visible,body:has(.home-azul) .hero-logo-btn:focus-visible,body:has(.home-azul) .lang button:focus-visible{outline-color:#fff}
 body:has(.home-azul) .ig-link{color:#fff}
-body:has(.home-azul) .fan a{background:var(--cafe);color:#fff;border-color:var(--cafe)}
-body:has(.home-azul) .fan a.current,body:has(.home-azul) .fan a:hover{background:#fff;color:var(--cafe);border-color:#fff}
+body:has(.home-azul) .fan a{background:var(--cafe);color:#161613;border-color:var(--cafe)}
+body:has(.home-azul) .fan a.current,body:has(.home-azul) .fan a:hover{background:#fff;color:#161613;border-color:#fff}
 body:has(.home-azul) .lang button{color:#fff;opacity:.55}
 body:has(.home-azul) .lang button[aria-pressed="true"]{opacity:1}
 body:has(.home-azul) *,body:has(.home-azul) *::before,body:has(.home-azul) *::after{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16'%3E%3Ccircle cx='8' cy='8' r='6' fill='%23fff'/%3E%3C/svg%3E") 8 8, auto !important}
