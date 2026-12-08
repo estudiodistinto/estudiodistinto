@@ -12,7 +12,6 @@ export default function QuienesSomos() {
   return (
     <section className="about" onPointerLeave={(e) => e.pointerType === 'mouse' && setActiva(null)}>
       <div className="intro">
-        <p className="body">{t.quienes.title}</p>
         {t.quienes.body.split('\n\n').map((par, i) => (
           <p key={i} className="body muted par">{par}</p>
         ))}
