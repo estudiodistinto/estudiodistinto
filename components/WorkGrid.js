@@ -34,7 +34,7 @@ export default function WorkGrid({ trabajos }) {
 
   const servicioDe = (p) => (lang === 'es' ? p.servicio : p.servicio_en || p.servicio);
   const textoDe = (p) => (lang === 'es' ? p.descripcion_es : p.descripcion_en) || "";
-  const ver = hover !== null ? proyectos[hover] : null;
+  const ver = hover !== null && piezas[hover] ? proyectos[piezas[hover].pi] : null;
 
   const abrirP = abierto !== null ? proyectos[abierto] : null;
   const slides = abrirP ? (Array.isArray(abrirP.imagenes) && abrirP.imagenes.length ? abrirP.imagenes : [abrirP.imagen_url]).filter(Boolean) : [];
@@ -77,10 +77,10 @@ export default function WorkGrid({ trabajos }) {
               <button
                 key={it.src}
                 type="button"
-                className={'wk' + (hover !== null && hover !== it.pi ? ' dim' : '')}
-                onMouseEnter={() => setHover(it.pi)}
+                className={'wk' + (hover !== null && hover !== i ? ' dim' : '')}
+                onMouseEnter={() => setHover(i)}
                 onMouseLeave={() => setHover(null)}
-                onFocus={() => setHover(it.pi)}
+                onFocus={() => setHover(i)}
                 onBlur={() => setHover(null)}
                 onClick={() => setAbierto(it.pi)}
                 aria-label={proyectos[it.pi].titulo}
@@ -95,7 +95,9 @@ export default function WorkGrid({ trabajos }) {
           <div className="works-epi" aria-live="polite">
             {ver && (
               <>
-                <p className="works-meta">{[ver.cliente || ver.titulo, servicioDe(ver)].filter(Boolean).join(' · ')}</p>
+                <p className="works-epi-n">({String(hover + 1).padStart(2, '0')}.)</p>
+                <p className="works-meta">{ver.cliente || ver.titulo}</p>
+                <p className="works-meta">{servicioDe(ver)}</p>
                 {textoDe(ver) && <p className="works-epi-desc">{textoDe(ver)}</p>}
               </>
             )}
