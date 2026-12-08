@@ -1,6 +1,8 @@
 'use client';
+import { useLang } from '@/lib/lang';
 // Landing: el logo se escribe solo, como con pluma, y la frase va abajo.
 export default function Home() {
+  const { t } = useLang();
   return (
     <section className="hero">
       <span className="home-azul" hidden />
@@ -16,7 +18,8 @@ export default function Home() {
           <img src="/logo.svg" alt="Estudio Distinto" />
         </button>
       </div>
-      <p className="slogan">Yo veo el futuro, y es distinto.</p>
+      <p className="descriptor">{t.descriptor}</p>
+      <p className="slogan">{t.slogan}</p>
     </section>
   );
 }

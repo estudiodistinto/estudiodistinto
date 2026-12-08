@@ -247,3 +247,7 @@ body:has(.home-azul) .fan a.current,body:has(.home-azul) .fan a:hover{background
 body:has(.home-azul) .lang button{color:#fff;opacity:.55}
 body:has(.home-azul) .lang button[aria-pressed="true"]{opacity:1}
 body:has(.home-azul) *,body:has(.home-azul) *::before,body:has(.home-azul) *::after{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16'%3E%3Ccircle cx='8' cy='8' r='6' fill='%23fff'/%3E%3C/svg%3E") 8 8, auto !important}
+
+/* home: descriptor bajo el logo, eslogan más abajo */
+.descriptor{margin:-18px 0 0;text-align:center;font-size:13px;letter-spacing:-0.005em;color:#555}
+body:has(.home-azul) .descriptor{color:rgba(255,255,255,.72)}
