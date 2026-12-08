@@ -258,5 +258,7 @@ body:has(.home-azul) .descriptor{color:rgba(255,255,255,.72)}
   .about .intro{width:calc(var(--fig-w) + clamp(110px,10vw,170px) + var(--duo-gap))}
   .about .duo{padding-top:90px}
   .fig{position:relative}
-  .fig .fig-text{position:absolute;left:50%;bottom:calc(100% + 14px);transform:translateX(-50%);width:var(--fig-w);min-height:0}
+  .fig .fig-text{position:absolute;left:50%;bottom:calc(100% + 14px);transform:translateX(-50%);width:var(--fig-w);min-height:0;height:9em;justify-content:flex-start}
+  .fig .fig-text .firma.milena{height:22px;margin:9px 0 9px}
+  .fig .fig-text .firma.shirly{height:32px;margin:4px 0 4px}
 }
