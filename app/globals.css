@@ -252,8 +252,11 @@ body:has(.home-azul) *,body:has(.home-azul) *::before,body:has(.home-azul) *::af
 .descriptor{margin:-18px 0 0;text-align:center;font-size:13px;letter-spacing:-0.005em;color:#555}
 body:has(.home-azul) .descriptor{color:rgba(255,255,255,.72)}
 
-/* quiénes somos en desktop: fotos 15% más chicas y todo el contenido desde el centro de la pantalla hacia abajo */
+/* quiénes somos en desktop: fotos 15% más chicas; el texto arranca desde el centro de la pantalla (o más arriba si no entra) y las fotos quedan siempre pegadas abajo, sin scroll */
 @media (min-width:901px){
-  .about{--photo-w:clamp(94px,8.5vw,145px);padding-top:calc(50svh - var(--header-h))}
+  .about{--photo-w:clamp(94px,8.5vw,145px);box-sizing:border-box;height:calc(100svh - var(--header-h));min-height:0;padding-top:max(12px,min(calc(50svh - var(--header-h)),calc(100svh - var(--header-h) - 500px)));padding-bottom:40px}
   .about .intro{width:calc(var(--fig-w) + clamp(110px,10vw,170px) + var(--duo-gap))}
+  .about .duo{padding-top:90px}
+  .fig{position:relative}
+  .fig .fig-text{position:absolute;left:50%;bottom:calc(100% + 14px);transform:translateX(-50%);width:var(--fig-w);min-height:0}
 }
