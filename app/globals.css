@@ -309,4 +309,7 @@ body:has(.home-azul) .go:disabled{opacity:.75}
 body:has(.home-azul) .go.skip{color:rgba(255,255,255,.85);border-color:rgba(255,255,255,.85)}
 
 /* Home web: caja de la definición ~42% del ancho de pantalla (marcado por Milena) */
-@media (min-width:701px){.descriptor.definicion{width:42vw;max-width:none}}
+@media (min-width:701px){.descriptor.definicion{width:min(320px,86vw);max-width:none}}
+
+/* Definición del home: líneas parejas, sin palabra suelta al final */
+.descriptor.definicion{text-wrap:balance}
