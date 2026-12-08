@@ -18,6 +18,28 @@ function Volver() {
   );
 }
 
+// portada fija; con el mouse encima pasan las demás imágenes del proyecto (en pantallas táctiles pasan solas)
+function Rotador({ srcs }) {
+  const [i, setI] = useState(0);
+  const [activo, setActivo] = useState(false);
+  useEffect(() => {
+    const tactil = window.matchMedia && window.matchMedia('(hover: none)').matches;
+    if (!activo && !tactil) { setI(0); return; }
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const timer = setInterval(() => setI((n) => (n + 1) % srcs.length), activo ? 900 : 1800);
+    return () => clearInterval(timer);
+  }, [activo, srcs.length]);
+  useEffect(() => { srcs.slice(1).forEach((s) => { const im = new Image(); im.src = s; }); }, [srcs]);
+  return (
+    <span className="wk-rot" onMouseEnter={() => { setActivo(true); setI((n) => (n + 1) % srcs.length); }} onMouseLeave={() => setActivo(false)}>
+      {srcs.map((s, k) => (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img key={s} src={s} alt="" loading={k ? 'lazy' : undefined} className={k === i ? 'on' : ''} />
+      ))}
+    </span>
+  );
+}
+
 // trabajos: filas de la tabla `trabajos` de Supabase. Cada fila es un proyecto con varias imágenes (`imagenes`).
 export default function WorkGrid({ trabajos }) {
   const { lang, t } = useLang();
@@ -29,6 +51,8 @@ export default function WorkGrid({ trabajos }) {
     () =>
       proyectos.flatMap((p, pi) => {
         const imgs = (Array.isArray(p.imagenes) && p.imagenes.length ? p.imagenes : [p.imagen_url]).filter(Boolean);
+        // agrupado: el proyecto ocupa una sola pieza; la primera imagen es la portada y el resto pasa con el hover
+        if (p.agrupado) return imgs.length ? [{ src: imgs[0], pi, k: 0, grupo: imgs }] : [];
         return imgs.map((src, k) => ({ src, pi, k }));
       }).sort((a, b) => a.k - b.k || a.pi - b.pi), // se alternan los proyectos para que se mezclen
     [proyectos]
@@ -45,6 +69,7 @@ export default function WorkGrid({ trabajos }) {
     return out.concat(espera);
   }, [piezas]);
 
+  const tituloDe = (p) => (lang === 'es' ? p.titulo : p.titulo_en || p.titulo);
   const servicioDe = (p) => (lang === 'es' ? p.servicio : p.servicio_en || p.servicio);
   const textoDe = (p) => (lang === 'es' ? p.descripcion_es : p.descripcion_en) || "";
   
@@ -99,10 +124,12 @@ export default function WorkGrid({ trabajos }) {
                 onClick={() => setAbierto(it.pi)}
                 onMouseEnter={(e) => { const v = e.currentTarget.querySelector('video'); if (v) v.play().catch(() => {}); }}
                 onMouseLeave={(e) => { const v = e.currentTarget.querySelector('video'); if (v) { v.pause(); v.currentTime = 0.1; } }}
-                aria-label={proyectos[it.pi].titulo}
+                aria-label={tituloDe(proyectos[it.pi])}
               >
                 {esVideo(it.src) ? (
                   <video src={it.src + '#t=0.1'} muted loop playsInline preload="metadata" data-touch-autoplay="" />
+                ) : it.grupo && it.grupo.length > 1 ? (
+                  <Rotador srcs={it.grupo} />
                 ) : (
                   // eslint-disable-next-line @next/next/no-img-element
                   <img src={it.src} alt="" loading="lazy" />
@@ -110,7 +137,7 @@ export default function WorkGrid({ trabajos }) {
                 <span className="wk-n">{String(i + 1).padStart(2, '0')}.</span>
                 <span className="wk-cap">
                   <span>({String(i + 1).padStart(2, '0')}.)</span>
-                  <span>{proyectos[it.pi].cliente || proyectos[it.pi].titulo}</span>
+                  <span>{proyectos[it.pi].cliente || tituloDe(proyectos[it.pi])}</span>
                   <span>{servicioDe(proyectos[it.pi])}</span>
                   {textoDe(proyectos[it.pi]) && <span className="wk-cap-d">{textoDe(proyectos[it.pi])}</span>}
                 </span>
@@ -119,18 +146,18 @@ export default function WorkGrid({ trabajos }) {
           </div>
 
                     {abrirP && (
-            <div className="works-open" onClick={(e) => e.target === e.currentTarget && setAbierto(null)} role="dialog" aria-modal="true" aria-label={abrirP.titulo}>
+            <div className="works-open" onClick={(e) => e.target === e.currentTarget && setAbierto(null)} role="dialog" aria-modal="true" aria-label={tituloDe(abrirP)}>
               <button type="button" className="works-close" onClick={() => setAbierto(null)}>{lang === 'es' ? 'Cerrar' : 'Close'}</button>
               <div className="works-center-open">
-                <p className="works-meta">[{String(abierto + 1).padStart(2, '0')}] {abrirP.titulo}</p>
-                <p className="works-meta">{[abrirP.cliente !== abrirP.titulo ? abrirP.cliente : null, servicioDe(abrirP)].filter(Boolean).join(' · ')}</p>
+                <p className="works-meta">[{String(abierto + 1).padStart(2, '0')}] {tituloDe(abrirP)}</p>
+                <p className="works-meta">{[abrirP.cliente && abrirP.cliente !== abrirP.titulo ? abrirP.cliente : null, servicioDe(abrirP)].filter(Boolean).join(' · ')}</p>
                 {textoDe(abrirP) && <p className="works-desc">{textoDe(abrirP)}</p>}
                 <button type="button" className="works-slide" onClick={() => setIdx((idx + 1) % total)} aria-label={lang === 'es' ? 'Siguiente imagen' : 'Next image'}>
                   {esVideo(slides[idx % total]) ? (
                     <video key={slides[idx % total]} src={slides[idx % total]} autoPlay muted loop playsInline />
                   ) : (
                     // eslint-disable-next-line @next/next/no-img-element
-                    <img src={slides[idx % total]} alt={abrirP.titulo || ''} />
+                    <img src={slides[idx % total]} alt={tituloDe(abrirP) || ''} />
                   )}
                   {total > 1 && <span className="works-count">{String((idx % total) + 1).padStart(2, '0')} / {String(total).padStart(2, '0')}</span>}
                 </button>

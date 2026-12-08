@@ -9,6 +9,10 @@ create table if not exists public.trabajos (
   descripcion_es text,
   descripcion_en text,
   imagen_url text,
+  imagenes jsonb,           -- lista de imágenes del proyecto (la primera es la portada)
+  servicio_en text,
+  titulo_en text,
+  agrupado boolean not null default false, -- true: una sola pieza en la grilla; con el hover pasan las demás imágenes
   orden int not null default 0,
   publicado boolean not null default false,
   created_at timestamptz not null default now()
