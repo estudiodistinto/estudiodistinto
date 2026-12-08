@@ -12,7 +12,9 @@ create table if not exists public.trabajos (
   imagenes jsonb,           -- lista de imágenes del proyecto (la primera es la portada)
   servicio_en text,
   titulo_en text,
-  agrupado boolean not null default false, -- true: una sola pieza en la grilla; con el hover pasan las demás imágenes
+  agrupado boolean not null default false,
+  posiciones jsonb,          -- opcional: posición fija de una pieza en la grilla, p. ej. {"/proyectos/esquina-04-h.jpg": 11}
+ -- true: una sola pieza en la grilla; con el hover pasan las demás imágenes
   orden int not null default 0,
   publicado boolean not null default false,
   created_at timestamptz not null default now()

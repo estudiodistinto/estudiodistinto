@@ -58,16 +58,36 @@ export default function WorkGrid({ trabajos }) {
     [proyectos]
   );
   // las verticales van de a pares: una apaisada nunca deja una vertical sola en su fila (en celular, dos columnas)
-  const orden = useMemo(() => {
+  const pareo = (lista) => {
     const out = [], espera = [];
     let n = 0;
-    for (const it of piezas) {
+    for (const it of lista) {
       if (esApaisada(it.src)) { if (n % 2) espera.push(it); else out.push(it); continue; }
       out.push(it); n++;
       if (n % 2 === 0) while (espera.length) out.push(espera.shift());
     }
     return out.concat(espera);
-  }, [piezas]);
+  };
+  // posiciones fijas (columna `posiciones` de cada proyecto: { "/proyectos/archivo.jpg": 11 }) para ubicar a mano una pieza en la grilla
+  const fijadas = useMemo(() => {
+    const pos = {};
+    proyectos.forEach((p) => { if (p.posiciones && typeof p.posiciones === 'object') Object.assign(pos, p.posiciones); });
+    const base = pareo(piezas);
+    const libres = base.filter((it) => !pos[it.src]);
+    const fijas = base.filter((it) => pos[it.src]).sort((a, b) => pos[a.src] - pos[b.src]);
+    for (const it of fijas) libres.splice(Math.min(pos[it.src] - 1, libres.length), 0, it);
+    return libres;
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [piezas, proyectos]);
+  // en celular se vuelve a armar de a pares por si una posición fija dejó una vertical sola
+  const [celular, setCelular] = useState(false);
+  useEffect(() => {
+    const mq = window.matchMedia('(max-width:700px)');
+    const f = () => setCelular(mq.matches);
+    f(); mq.addEventListener('change', f);
+    return () => mq.removeEventListener('change', f);
+  }, []);
+  const orden = useMemo(() => (celular ? pareo(fijadas) : fijadas), [fijadas, celular]);
 
   const tituloDe = (p) => (lang === 'es' ? p.titulo : p.titulo_en || p.titulo);
   const servicioDe = (p) => (lang === 'es' ? p.servicio : p.servicio_en || p.servicio);
