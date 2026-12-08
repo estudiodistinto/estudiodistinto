@@ -7,6 +7,7 @@ const personas = ['milena', 'shirly'];
 export default function QuienesSomos() {
   const { t } = useLang();
   const [activa, setActiva] = useState(null);
+  const [visto, setVisto] = useState(false);
   const tipo = useRef('mouse');
 
   return (
@@ -27,7 +28,7 @@ export default function QuienesSomos() {
             onPointerEnter={(e) => e.pointerType === 'mouse' && setActiva(k)}
             onFocus={(e) => e.currentTarget.matches(':focus-visible') && setActiva(k)}
             onBlur={() => setActiva(null)}
-            onClick={() => { if (tipo.current !== 'mouse') setActiva(activa === k ? null : k); }}
+            onClick={() => { if (tipo.current !== 'mouse') { setActiva(activa === k ? null : k); setVisto(true); } }}
           >
             <span className="fig-text">
               {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -39,6 +40,7 @@ export default function QuienesSomos() {
             <img src={`/fundadoras/${k}.jpg`} alt={t.fundadoras[k].name} />
           </button>
         ))}
+        {!visto && <p className="fig-hint">{t.fundadoras.hint}</p>}
       </div>
     </section>
   );
