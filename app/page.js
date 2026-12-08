@@ -19,7 +19,7 @@ export default function Home() {
         </button>
       </div>
       <p className="descriptor definicion">
-        Del lat. <i>distinctus</i>, part. pas. de <i>distinguĕre</i> ‘distinguir’. 1. adj. Que no es lo mismo, que tiene realidad o existencia diferente de aquello otro de que se trata. Sin.: * diferente, desigual, contrario, opuesto, otro. 2. adj. Que no es parecido, que tiene diferentes cualidades. Sin.: * diferente, desemejante, peculiar, diverso, vario. 3. adj. Inteligible, claro, sin confusión.
+        Del lat. <i>distinctus</i>, part. pas. de <i>distinguĕre</i> ‘distinguir’. 1. adj. Que no es lo mismo, que tiene realidad o existencia diferente de aquello otro de que se trata.
       </p>
       <p className="slogan">{t.descriptor}</p>
     </section>
