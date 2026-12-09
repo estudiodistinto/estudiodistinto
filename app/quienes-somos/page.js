@@ -25,7 +25,7 @@ export default function QuienesSomos() {
             type="button"
             className={'fig' + (activa === k ? ' on' : '')}
             onPointerDown={(e) => { tipo.current = e.pointerType; }}
-            onPointerEnter={(e) => e.pointerType === 'mouse' && setActiva(k)}
+            onPointerEnter={(e) => { if (e.pointerType === 'mouse') { setActiva(k); setVisto(true); } }}
             onFocus={(e) => e.currentTarget.matches(':focus-visible') && setActiva(k)}
             onBlur={() => setActiva(null)}
             onClick={() => { if (tipo.current !== 'mouse') { setActiva(activa === k ? null : k); setVisto(true); } }}
@@ -40,7 +40,7 @@ export default function QuienesSomos() {
             <img src={`/fundadoras/${k}.jpg`} alt={t.fundadoras[k].name} />
           </button>
         ))}
-        {!visto && <p className="fig-hint"><span>{t.fundadoras.hint}</span></p>}
+        {!visto && <p className="fig-hint"><span className="h-touch">{t.fundadoras.hint}</span><span className="h-mouse">{t.fundadoras.hintMouse}</span></p>}
       </div>
     </section>
   );
