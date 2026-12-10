@@ -1,23 +1,14 @@
 'use client';
-import { useEffect, useRef, useState } from 'react';
+import { useRef, useState } from 'react';
 import { useLang } from '@/lib/lang';
 
 const personas = ['milena', 'shirly'];
 
-export default function QuienesSomos() {
+export default function ElEstudio() {
   const { t } = useLang();
   const [activa, setActiva] = useState(null);
   const [visto, setVisto] = useState(false);
   const tipo = useRef('mouse');
-  const [bajo, setBajo] = useState(false);
-
-  // la flecha que invita a seguir bajando desaparece apenas se scrollea
-  useEffect(() => {
-    const f = () => setBajo(window.scrollY > 24);
-    f();
-    window.addEventListener('scroll', f, { passive: true });
-    return () => window.removeEventListener('scroll', f);
-  }, []);
 
   return (
     <div className="estudio">
@@ -27,9 +18,6 @@ export default function QuienesSomos() {
             <p key={i} className="body par">{par}</p>
           ))}
         </div>
-        <svg className={'scroll-cue' + (bajo ? ' off' : '')} width="16" height="9" viewBox="0 0 16 9" aria-hidden="true">
-          <polyline points="1,1 8,8 15,1" fill="none" stroke="currentColor" strokeWidth="1" />
-        </svg>
       </section>
 
       <section className="about" onPointerLeave={(e) => e.pointerType === 'mouse' && setActiva(null)}>
