@@ -11,6 +11,14 @@ export default function QuienesSomos() {
   const tipo = useRef('mouse');
 
   return (
+    <>
+    <section className="manifiesto">
+      <div className="manif">
+        {t.quienes.manifiesto.split('\n\n').map((par, i) => (
+          <p key={i} className="body par">{par}</p>
+        ))}
+      </div>
+    </section>
     <section className="about" onPointerLeave={(e) => e.pointerType === 'mouse' && setActiva(null)}>
       <div className="intro">
         {t.quienes.body.split('\n\n').map((par, i) => (
@@ -43,5 +51,6 @@ export default function QuienesSomos() {
         {!visto && <p className="fig-hint"><span className="h-touch">{t.fundadoras.hint}</span><span className="h-mouse">{t.fundadoras.hintMouse}</span></p>}
       </div>
     </section>
+    </>
   );
 }
