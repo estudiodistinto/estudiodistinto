@@ -327,7 +327,14 @@ body:has(.home-azul) .go.skip{color:rgba(255,255,255,.85);border-color:rgba(255,
   .fig-hint .h-mouse{display:none}
 }
 
-/* El estudio: manifiesto como primera pantalla, centrado; el texto con las fotos queda al bajar */
-.manifiesto{min-height:calc(100svh - var(--header-h));display:flex;align-items:center;justify-content:center;text-align:center;padding:clamp(28px,5vw,64px) var(--pad)}
-.manifiesto .manif{width:min(380px,86vw)}
-.manifiesto .manif p+p{margin-top:1.4em}
+/* El estudio: una columna blanca. 1) manifiesto, 2) las dos fotos, 3) texto de siempre. La primera pantalla deja asomar las fotos y una flecha invita a seguir bajando. */
+.estudio .manif{width:min(380px,86vw);margin:0 auto}
+.estudio .manif p+p{margin-top:1.4em}
+.estudio .manifiesto{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;min-height:calc(100svh - var(--header-h) - clamp(150px,21vh,200px));padding:clamp(24px,4vw,48px) var(--pad) clamp(40px,6vh,64px)}
+.estudio .about{height:auto;min-height:0;padding:clamp(24px,4vh,48px) var(--pad) clamp(56px,9vh,96px)}
+.estudio .about .duo{margin-top:0}
+.estudio .cierre{text-align:center;padding:0 var(--pad) clamp(72px,12vh,120px)}
+.scroll-cue{position:absolute;left:50%;bottom:clamp(10px,2vh,22px);margin-left:-8px;color:var(--gray);transition:opacity .3s;animation:cue 2.2s ease-in-out infinite}
+.scroll-cue.off{opacity:0;animation:none}
+@keyframes cue{0%,100%{transform:translateY(0)}50%{transform:translateY(5px)}}
+@media (prefers-reduced-motion:reduce){.scroll-cue{animation:none}}
