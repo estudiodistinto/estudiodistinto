@@ -380,3 +380,62 @@ body:has(.home-azul) .contact-btn:hover{background:#fff;color:#10069F}
 body:has(.home-azul) .contact-btn:focus-visible{outline-color:#fff}
 @media (max-width:480px){.header-right{gap:10px}.contact-btn,.menu-btn{font-size:12px;padding-left:11px;padding-right:11px}.contact-btn{padding:0 11px}}
 @media (max-width:480px){.menu-btn{box-sizing:border-box;height:28px;display:inline-flex;align-items:center;padding-top:0;padding-bottom:0}}
+
+/* ===== Proyectos (prueba): tira de miniaturas + proyecto abierto ===== */
+.ps{--th:84px;--sh:calc(var(--th) + 20px);padding:clamp(24px,4vh,40px) var(--pad) 140px}
+.ps-strip{display:flex;align-items:center;gap:12px;height:var(--sh)}
+.ps-track{flex:1;min-width:0;display:flex;gap:8px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;align-items:center;height:100%}
+.ps-track::-webkit-scrollbar{display:none}
+.ps-thumb{all:unset;cursor:pointer;flex:none;height:var(--th);transition:opacity .25s}
+.ps-thumb img,.ps-thumb video{height:var(--th);width:auto;max-width:none;display:block;background:var(--soft)}
+.ps-thumb.dim{opacity:.35}
+.ps-thumb:hover{opacity:1}
+.ps-thumb:focus-visible{outline:1px solid var(--ink);outline-offset:3px}
+/* flechas: círculo y flecha de línea gris; al pasar el mouse, círculo negro y flecha blanca */
+.ps-arrow{all:unset;cursor:pointer;flex:none;box-sizing:border-box;width:22px;height:22px;border:1px solid var(--gray);border-radius:50%;color:var(--gray);display:grid;place-items:center;transition:background .15s,color .15s,border-color .15s}
+.ps-arrow svg{display:block}
+.ps-arrow:hover:not(:disabled){background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.ps-arrow:disabled{opacity:.3;cursor:default}
+.ps-arrow:focus-visible{outline:1px solid var(--ink);outline-offset:3px}
+.ps-hint{margin-top:clamp(48px,12vh,120px);text-align:center;font-size:12px;color:var(--gray)}
+/* proyecto abierto: la imagen grande se monta sobre la tira; una línea la cruza */
+.ps-hero{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:24px;margin-top:calc(-1 * var(--sh));pointer-events:none}
+.ps-hero::before{content:'';position:absolute;left:0;right:0;top:calc(var(--hh) * .82);height:1px;background:var(--ink);z-index:0}
+.ps-hero-img{position:relative;z-index:2;pointer-events:auto}
+.ps-hero-img img,.ps-hero-img video{display:block;width:auto;max-width:min(56vw,980px);max-height:min(64svh,640px);height:auto;background:var(--soft);will-change:transform}
+.ps-side{position:relative;z-index:1;min-height:var(--hh)}
+.ps-side-top{padding-top:calc(var(--sh) + 6px);display:flex;flex-direction:column;align-items:flex-start;gap:8px;pointer-events:auto}
+.ps-side-bottom{position:absolute;left:0;right:0;top:calc(var(--hh) * .82 + 10px);font-size:12px;line-height:1.4;pointer-events:auto}
+.ps-back{all:unset;cursor:pointer;font-size:11px;line-height:1;padding:6px 12px;border:1px solid var(--ink);border-radius:999px;transition:background .15s,color .15s}
+.ps-back:hover{background:var(--ink);color:var(--paper)}
+.ps-credit{font-size:9px}
+.ps-t,.ps-c{font-size:12px}
+.ps-s{font-size:12px;margin-top:10px}
+.ps-info{display:grid;grid-template-columns:1fr 1fr;gap:0 24px;margin-top:18px;font-size:11px;line-height:1.45}
+.ps-dl{grid-column:2;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:0 18px;margin:0}
+.ps-dl dt{color:var(--ink)}
+.ps-dl dd{margin:0}
+.ps-more{margin-top:20px}
+.ps-more .clamp{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.ps-mas{all:unset;cursor:pointer;margin-top:10px;font-size:11px}
+.ps-mas:hover{text-decoration:underline}
+/* más imágenes del proyecto, al scrollear */
+.ps-gallery{display:flex;flex-direction:column;align-items:center;gap:clamp(40px,8vh,96px);margin-top:clamp(64px,12vh,140px)}
+.ps-scroll{font-size:11px}
+.ps-gallery figure{margin:0;width:min(44vw,640px)}
+.ps-gallery figure.wide{width:min(70vw,1100px)}
+.ps-gallery img,.ps-gallery video{width:100%;height:auto;display:block;background:var(--soft)}
+@media (max-width:700px){
+  .ps{--th:64px}
+  .ps-hero{grid-template-columns:1fr;margin-top:16px;gap:14px}
+  .ps-hero::before{display:none}
+  .ps-hero-img{order:-1}
+  .ps-hero-img img,.ps-hero-img video{max-width:100%;max-height:60svh}
+  .ps-side{min-height:0}
+  .ps-side-top{padding-top:0;flex-direction:row;align-items:center}
+  .ps-side-bottom{position:static;margin-top:12px}
+  .ps-side-r{display:none}
+  .ps-info{grid-template-columns:1fr}
+  .ps-dl{grid-column:1}
+  .ps-gallery figure,.ps-gallery figure.wide{width:100%}
+}
