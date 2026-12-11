@@ -360,16 +360,12 @@ body:has(.home-azul) .go.skip{color:rgba(255,255,255,.85);border-color:rgba(255,
 /* Contacto: ritmo vertical parejo. 1) formulario en la primera pantalla, 2) logos, 3) preguntas frecuentes, 4) mail e Instagram.
    Entre bloques siempre hay el mismo aire, y una flechita al pie de la primera pantalla avisa que hay más abajo. */
 .contact{--bloque:clamp(72px,12vh,120px)}
-.contact .convo-wrap{position:relative;min-height:calc(100svh - var(--header-h) - clamp(230px,32vh,300px));padding-bottom:0}
+.contact .convo-wrap{position:relative;min-height:calc(100svh - var(--header-h) - clamp(320px,44vh,420px));padding-bottom:0}
 .contact .contact-clients{margin-top:var(--bloque)}
-.contact .faq{margin-top:var(--bloque)}
+.contact .faq{margin-top:clamp(40px,6vh,64px)}
 .contact .faq+.direct{margin-top:var(--bloque)}
 .contact{padding-bottom:clamp(72px,12vh,120px)}
 @media (max-width:640px){.contact .faq+.direct{margin-top:var(--bloque)}}
-.scroll-cue{position:absolute;left:50%;margin-left:-8px;bottom:clamp(8px,2vh,18px);color:rgba(255,255,255,.7);transition:opacity .3s;animation:cue 2.2s ease-in-out infinite}
-.scroll-cue.off{opacity:0;animation:none}
-@keyframes cue{0%,100%{transform:translateY(0)}50%{transform:translateY(5px)}}
-@media (prefers-reduced-motion:reduce){.scroll-cue{animation:none}}
 
 /* Header: "Contactanos" en un recuadro ovalado, como las pastillas del menú */
 .contact-btn{display:inline-flex;align-items:center;box-sizing:border-box;height:28px;font-size:13px;line-height:1.2;padding:0 16px;border:1px solid var(--ink);border-radius:999px;color:var(--ink);white-space:nowrap;transition:background .15s,color .15s}
@@ -452,3 +448,16 @@ body:has(.home-azul) .contact-btn:focus-visible{outline-color:#fff}
   .ps-row{flex-direction:column}
   .ps-row figure,.ps-row.solo figure{width:100%;flex:none!important}
 }
+
+/* Preguntas frecuentes: el título (cursiva) con su flecha abre toda la lista */
+.faq-title{margin:0;font-weight:400}
+.faq-toggle{all:unset;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:10px;font-style:italic;font-size:clamp(12px,0.95vw,14px);color:#fff;transition:opacity .15s}
+.faq-toggle:hover{opacity:.7}
+.faq-toggle:focus-visible{outline:1px solid #fff;outline-offset:6px}
+.faq-arrow{transition:transform .3s ease}
+.faq.open .faq-arrow{transform:rotate(180deg)}
+.faq-body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .35s ease;width:100%}
+.faq-body>div{overflow:hidden;display:flex;justify-content:center}
+.faq.open .faq-body{grid-template-rows:1fr}
+.faq-list{margin-top:clamp(16px,3vh,28px)}
+@media (prefers-reduced-motion:reduce){.faq-body,.faq-arrow{transition:none}}
