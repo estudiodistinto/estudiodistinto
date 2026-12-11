@@ -59,8 +59,8 @@ export default function WorkStrip({ trabajos }) {
   }, [proyectos]);
 
   const [sel, setSel] = useState(null); // índice en la tira
-  const [puedeAtras, setPuedeAtras] = useState(false);
-  const [puedeAdelante, setPuedeAdelante] = useState(true);
+  const [ini, setIni] = useState(0); // primera miniatura visible
+  const [geo, setGeo] = useState({ x: [], w: [], ancho: 0 }); // posición y ancho de cada miniatura
   const [heroH, setHeroH] = useState(0);
   const [abierto, setAbierto] = useState(false); // "Más info" desplegado
   const [cerrando, setCerrando] = useState(false);
@@ -69,23 +69,30 @@ export default function WorkStrip({ trabajos }) {
   const hero = useRef(null);
   const origen = useRef(null);
 
-  const actualizarFlechas = () => {
+  // medidas de la tira: posición de cada miniatura y ancho visible
+  const medir = () => {
     const t = track.current;
     if (!t) return;
-    setPuedeAtras(t.scrollLeft > 2);
-    setPuedeAdelante(t.scrollLeft + t.clientWidth < t.scrollWidth - 2);
+    const x = [], w = [];
+    thumbs.current.slice(0, tira.length).forEach((el) => { x.push(el ? el.offsetLeft : 0); w.push(el ? el.offsetWidth : 0); });
+    setGeo({ x, w, ancho: t.clientWidth });
   };
   useEffect(() => {
-    actualizarFlechas();
-    window.addEventListener('resize', actualizarFlechas);
-    return () => window.removeEventListener('resize', actualizarFlechas);
+    medir();
+    window.addEventListener('resize', medir);
+    return () => window.removeEventListener('resize', medir);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [tira.length]);
 
-  const correr = (dir) => {
-    const t = track.current;
-    if (!t) return;
-    t.scrollBy({ left: dir * t.clientWidth * 0.9, behavior: 'smooth' });
-  };
+  // última miniatura que entra completa a partir de `ini`
+  const base = geo.x[ini] || 0;
+  let fin = ini;
+  while (fin + 1 < tira.length && geo.w.length && geo.x[fin + 1] + geo.w[fin + 1] - base <= geo.ancho + 0.5) fin++;
+  const puedeAtras = ini > 0;
+  const puedeAdelante = geo.w.length ? fin < tira.length - 1 : true;
+
+  // las flechas corren la tira de a una miniatura
+  const correr = (dir) => setIni((i) => Math.max(0, Math.min(tira.length - 1, i + dir)));
   // la imagen grande vuelve a su miniatura y se cierra el proyecto
   const cerrar = (despues) => {
     if (sel === null || cerrando) return;
@@ -163,19 +170,22 @@ export default function WorkStrip({ trabajos }) {
     <section className="ps">
       <div className="ps-strip">
         <Flecha dir="prev" onClick={() => mover(-1)} disabled={!puedeAtras} label={tr('Anteriores', 'Previous')} />
-        <div className="ps-track" ref={track} onScroll={actualizarFlechas}>
+        <div className="ps-track" ref={track}>
+          <div className="ps-rail" style={{ transform: `translateX(${-base}px)` }}>
           {tira.map((t, i) => (
             <button
               key={t.src + i}
               type="button"
               ref={(el) => (thumbs.current[i] = el)}
-              className={`ps-thumb${sel === i ? ' on' : ''}${sel !== null && sel !== i ? ' dim' : ''}`}
+              className={`ps-thumb${sel === i ? ' on' : ''}${sel !== null && sel !== i ? ' dim' : ''}${i < ini || i > fin ? ' fuera' : ''}`}
+              tabIndex={i < ini || i > fin ? -1 : 0}
               onClick={() => elegir(i)}
               aria-label={proyectos[t.pi].titulo}
             >
-              <Media src={t.src} thumb />
+              <Media src={t.src} thumb onLoad={medir} />
             </button>
           ))}
+          </div>
         </div>
         <Flecha dir="next" onClick={() => mover(1)} disabled={!puedeAdelante} label={tr('Siguientes', 'Next')} />
       </div>
