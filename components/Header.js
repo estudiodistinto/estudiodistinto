@@ -8,7 +8,6 @@ const links = [
   { href: '/el-estudio', key: 'quienes' },
   { href: '/servicios', key: 'servicios' },
   { href: '/proyectos', key: 'trabajos' },
-  { href: '/contacto', key: 'contacto' },
 ];
 
 export default function Header() {
