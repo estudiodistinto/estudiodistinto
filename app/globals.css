@@ -360,7 +360,7 @@ body:has(.home-azul) .go.skip{color:rgba(255,255,255,.85);border-color:rgba(255,
 /* Contacto: ritmo vertical parejo. 1) formulario en la primera pantalla, 2) logos, 3) preguntas frecuentes, 4) mail e Instagram.
    Entre bloques siempre hay el mismo aire, y una flechita al pie de la primera pantalla avisa que hay más abajo. */
 .contact{--bloque:clamp(72px,12vh,120px)}
-.contact .convo-wrap{position:relative;min-height:calc(100svh - var(--header-h) - clamp(320px,44vh,420px));padding-bottom:0}
+.contact .convo-wrap{position:relative;min-height:calc(100svh - var(--header-h) - clamp(336px,46vh,440px));padding-bottom:0}
 .contact .contact-clients{margin-top:var(--bloque)}
 .contact .faq{margin-top:clamp(40px,6vh,64px)}
 .contact .faq+.direct{margin-top:var(--bloque)}
