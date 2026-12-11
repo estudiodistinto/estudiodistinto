@@ -449,15 +449,9 @@ body:has(.home-azul) .contact-btn:focus-visible{outline-color:#fff}
   .ps-row figure,.ps-row.solo figure{width:100%;flex:none!important}
 }
 
-/* Preguntas frecuentes: el título (cursiva) con su flecha abre toda la lista */
-.faq-title{margin:0;font-weight:400}
-.faq-toggle{all:unset;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:10px;font-style:italic;font-size:clamp(12px,0.95vw,14px);color:#fff;transition:opacity .15s}
-.faq-toggle:hover{opacity:.7}
-.faq-toggle:focus-visible{outline:1px solid #fff;outline-offset:6px}
-.faq-arrow{transition:transform .3s ease}
-.faq.open .faq-arrow{transform:rotate(180deg)}
-.faq-body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .35s ease;width:100%}
-.faq-body>div{overflow:hidden;display:flex;justify-content:center}
-.faq.open .faq-body{grid-template-rows:1fr}
+/* Preguntas frecuentes: título en cursiva y preguntas siempre visibles, atenuadas hasta interactuar */
+.faq-title{margin:0;font-weight:400;font-style:italic;font-size:clamp(12px,0.95vw,14px);color:#fff}
 .faq-list{margin-top:clamp(16px,3vh,28px)}
-@media (prefers-reduced-motion:reduce){.faq-body,.faq-arrow{transition:none}}
+.faq-item{opacity:.55;transition:opacity .2s}
+.faq-item:hover,.faq-item:focus-within,.faq-item.open{opacity:1}
+@media (prefers-reduced-motion:reduce){.faq-item{transition:none}}
