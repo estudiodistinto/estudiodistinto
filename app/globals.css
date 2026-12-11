@@ -431,9 +431,12 @@ body:has(.home-azul) .contact-btn:focus-visible{outline-color:#fff}
 /* más imágenes del proyecto, al scrollear */
 .ps-gallery{display:flex;flex-direction:column;align-items:center;gap:clamp(40px,8vh,96px);margin-top:clamp(64px,12vh,140px)}
 .ps-scroll{font-size:11px}
-.ps-gallery figure{margin:0;width:min(44vw,640px)}
-.ps-gallery figure.wide{width:min(70vw,1100px)}
-.ps-gallery img,.ps-gallery video{width:100%;height:auto;display:block;background:var(--soft)}
+/* dos imágenes por ancho, con un aire chico y el mismo aire en vertical; si son impares, la última queda centrada */
+.ps-grid{--ga:8px;width:100%;display:flex;flex-direction:column;gap:var(--ga)}
+.ps-row{display:flex;gap:var(--ga);justify-content:center}
+.ps-row figure{margin:0;min-width:0}
+.ps-row.solo figure{width:calc((100% - var(--ga)) / 2)}
+.ps-grid img,.ps-grid video{width:100%;height:auto;display:block;background:var(--soft)}
 @media (max-width:700px){
   .ps{--th:64px}
   .ps-hero{grid-template-columns:1fr;margin-top:16px;gap:14px}
@@ -446,5 +449,6 @@ body:has(.home-azul) .contact-btn:focus-visible{outline-color:#fff}
   .ps-side-r{display:none}
   .ps-info{grid-template-columns:1fr}
   .ps-dl{grid-column:1}
-  .ps-gallery figure,.ps-gallery figure.wide{width:100%}
+  .ps-row{flex-direction:column}
+  .ps-row figure,.ps-row.solo figure{width:100%;flex:none!important}
 }

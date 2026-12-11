@@ -64,6 +64,12 @@ export default function WorkStrip({ trabajos }) {
   const [heroH, setHeroH] = useState(0);
   const [abierto, setAbierto] = useState(false); // "Más info" desplegado
   const [cerrando, setCerrando] = useState(false);
+  // proporción de cada imagen de la galería, para que las dos de cada fila tengan el mismo alto
+  const [prop, setProp] = useState({});
+  const medirProp = (src, el) => {
+    const w = el.naturalWidth || el.videoWidth, h = el.naturalHeight || el.videoHeight;
+    if (w && h) setProp((p) => (p[src] ? p : { ...p, [src]: w / h }));
+  };
   const track = useRef(null);
   const thumbs = useRef([]);
   const hero = useRef(null);
@@ -246,11 +252,17 @@ export default function WorkStrip({ trabajos }) {
           {resto.length > 0 && (
             <div className="ps-gallery">
               <p className="ps-scroll muted">{tr('Más imágenes del proyecto', 'More from this project')} ↓</p>
-              {resto.map((s) => (
-                <figure key={s} className={/-h\.[a-z0-9]+$/i.test(s) ? 'wide' : ''}>
-                  <Media src={s} />
-                </figure>
-              ))}
+              <div className="ps-grid">
+                {Array.from({ length: Math.ceil(resto.length / 2) }, (_, f) => resto.slice(f * 2, f * 2 + 2)).map((fila) => (
+                  <div key={fila[0]} className={`ps-row${fila.length === 1 ? ' solo' : ''}`}>
+                    {fila.map((s) => (
+                      <figure key={s} style={fila.length > 1 ? { flex: `${prop[s] || 1} 1 0%` } : undefined}>
+                        <Media src={s} onLoad={(e) => medirProp(s, e.currentTarget)} />
+                      </figure>
+                    ))}
+                  </div>
+                ))}
+              </div>
             </div>
           )}
         </div>
