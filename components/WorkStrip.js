@@ -49,8 +49,11 @@ export default function WorkStrip({ trabajos }) {
   const tira = useMemo(() => {
     const listas = proyectos.map(imgsDe);
     const max = Math.max(0, ...listas.map((l) => l.length));
+    // si dos proyectos tienen el mismo nombre (p. ej. dos de The Chemist Look), en la primera ronda va uno solo
+    const vistos = new Set();
+    const desfase = proyectos.map((p) => { const d = vistos.has(p.titulo) ? 1 : 0; vistos.add(p.titulo); return d; });
     const out = [];
-    for (let k = 0; k < max; k++) listas.forEach((l, pi) => { if (l[k]) out.push({ src: l[k], pi, k }); });
+    for (let k = 0; k < max + 1; k++) listas.forEach((l, pi) => { const j = k - desfase[pi]; if (j >= 0 && l[j]) out.push({ src: l[j], pi, k: j }); });
     return out;
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [proyectos]);
