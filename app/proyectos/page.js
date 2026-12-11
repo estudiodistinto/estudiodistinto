@@ -1,4 +1,4 @@
-import WorkGrid from '@/components/WorkGrid';
+import WorkStrip from '@/components/WorkStrip';
 import { supabasePublic } from '@/lib/supabase';
 
 // Se vuelve a leer de Supabase cada 60 segundos: subís un trabajo y aparece solo.
@@ -24,6 +24,6 @@ async function getTrabajos() {
 export default async function Trabajos() {
   const trabajos = await getTrabajos();
   return (
-    <WorkGrid trabajos={trabajos} />
+    <WorkStrip trabajos={trabajos} />
   );
 }

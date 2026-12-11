@@ -63,6 +63,7 @@ export default function WorkStrip({ trabajos }) {
   const [puedeAdelante, setPuedeAdelante] = useState(true);
   const [heroH, setHeroH] = useState(0);
   const [abierto, setAbierto] = useState(false); // "Más info" desplegado
+  const [cerrando, setCerrando] = useState(false);
   const track = useRef(null);
   const thumbs = useRef([]);
   const hero = useRef(null);
@@ -80,13 +81,35 @@ export default function WorkStrip({ trabajos }) {
     return () => window.removeEventListener('resize', actualizarFlechas);
   }, [tira.length]);
 
-  const mover = (dir) => {
+  const correr = (dir) => {
     const t = track.current;
     if (!t) return;
     t.scrollBy({ left: dir * t.clientWidth * 0.9, behavior: 'smooth' });
   };
+  // la imagen grande vuelve a su miniatura y se cierra el proyecto
+  const cerrar = (despues) => {
+    if (sel === null || cerrando) return;
+    const h = hero.current;
+    const th = thumbs.current[sel];
+    const fin = () => { setCerrando(false); setSel(null); if (despues) despues(); };
+    if (window.scrollY > 0) window.scrollTo({ top: 0, behavior: 'instant' });
+    if (!h || !th) return fin();
+    const o = th.getBoundingClientRect();
+    h.style.transform = 'none';
+    const d = h.getBoundingClientRect();
+    setCerrando(true);
+    requestAnimationFrame(() => {
+      h.style.transition = 'transform .4s cubic-bezier(.4,0,.2,1)';
+      h.style.transformOrigin = 'top left';
+      h.style.transform = `translate(${o.left - d.left}px, ${o.top - d.top}px) scale(${o.width / d.width}, ${o.height / d.height})`;
+    });
+    setTimeout(fin, 420);
+  };
+  const mover = (dir) => (sel !== null ? cerrar(() => correr(dir)) : correr(dir));
 
   const elegir = (i) => {
+    if (cerrando) return;
+    if (i === sel) return cerrar();
     const el = thumbs.current[i];
     origen.current = el ? el.getBoundingClientRect() : null;
     setAbierto(false);
@@ -122,7 +145,7 @@ export default function WorkStrip({ trabajos }) {
 
   useEffect(() => {
     const k = (e) => {
-      if (e.key === 'Escape') setSel(null);
+      if (e.key === 'Escape') document.querySelector('.ps-hero-img')?.click();
     };
     window.addEventListener('keydown', k);
     return () => window.removeEventListener('keydown', k);
@@ -160,13 +183,10 @@ export default function WorkStrip({ trabajos }) {
       {!it && <p className="ps-hint">{tr('Elegí un proyecto', 'Choose a project')}</p>}
 
       {it && (
-        <div className="ps-open" key={sel}>
+        <div className={`ps-open${cerrando ? ' cerrando' : ''}`} key={sel}>
           <div className="ps-hero" style={{ '--hh': `${heroH}px` }}>
             <div className="ps-side">
               <div className="ps-side-top">
-                <button type="button" className="ps-back" onClick={() => setSel(null)}>
-                  {tr('Volver', 'Back')}
-                </button>
                 {tx.fotografia && <p className="ps-credit muted">© {tx.fotografia}</p>}
               </div>
               <div className="ps-side-bottom">
@@ -175,7 +195,7 @@ export default function WorkStrip({ trabajos }) {
                 <p className="ps-s muted">{servicio}</p>
               </div>
             </div>
-            <div className="ps-hero-img">
+            <div className="ps-hero-img" onClick={() => cerrar()} role="button" tabIndex={0} aria-label={tr('Cerrar proyecto', 'Close project')} onKeyDown={(e) => (e.key === 'Enter' || e.key === ' ') && cerrar()}>
               <Media src={it.src} refEl={hero} onLoad={() => hero.current && setHeroH(hero.current.offsetHeight)} />
             </div>
             <div className="ps-side-r" />
