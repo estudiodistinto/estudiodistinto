@@ -370,3 +370,13 @@ body:has(.home-azul) .go.skip{color:rgba(255,255,255,.85);border-color:rgba(255,
 .scroll-cue.off{opacity:0;animation:none}
 @keyframes cue{0%,100%{transform:translateY(0)}50%{transform:translateY(5px)}}
 @media (prefers-reduced-motion:reduce){.scroll-cue{animation:none}}
+
+/* Header: "Contactanos" en un recuadro ovalado, como las pastillas del menú */
+.contact-btn{display:inline-flex;align-items:center;box-sizing:border-box;height:28px;font-size:13px;line-height:1.2;padding:0 16px;border:1px solid var(--ink);border-radius:999px;color:var(--ink);white-space:nowrap;transition:background .15s,color .15s}
+.contact-btn:hover{background:var(--ink);color:var(--paper)}
+.contact-btn:focus-visible{outline:1px solid var(--ink);outline-offset:3px}
+body:has(.home-azul) .contact-btn{border-color:#fff;color:#fff}
+body:has(.home-azul) .contact-btn:hover{background:#fff;color:#10069F}
+body:has(.home-azul) .contact-btn:focus-visible{outline-color:#fff}
+@media (max-width:480px){.header-right{gap:10px}.contact-btn,.menu-btn{font-size:12px;padding-left:11px;padding-right:11px}.contact-btn{padding:0 11px}}
+@media (max-width:480px){.menu-btn{box-sizing:border-box;height:28px;display:inline-flex;align-items:center;padding-top:0;padding-bottom:0}}

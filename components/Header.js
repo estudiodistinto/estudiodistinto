@@ -78,12 +78,7 @@ export default function Header() {
             ))}
           </nav>
         </div>
-        <Link className="ig-link" href="/contacto" aria-label={t.nav.contacto}>
-          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
-            <rect x="3" y="5" width="18" height="14" rx="2" />
-            <path d="M3.5 6.5 12 13l8.5-6.5" />
-          </svg>
-        </Link>
+        <Link className="contact-btn" href="/contacto">{t.nav.contactanos}</Link>
         <a
           className="ig-link"
           href="https://instagram.com/estudio.distinto"
