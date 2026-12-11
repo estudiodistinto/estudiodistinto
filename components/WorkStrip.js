@@ -88,6 +88,8 @@ export default function WorkStrip({ trabajos }) {
   const base = geo.x[ini] || 0;
   let fin = ini;
   while (fin + 1 < tira.length && geo.w.length && geo.x[fin + 1] + geo.w[fin + 1] - base <= geo.ancho + 0.5) fin++;
+  // el plano de la tira termina donde termina la última miniatura completa: lo que se corre más allá queda recortado por ese borde
+  const recorte = geo.w.length ? Math.max(0, geo.ancho - (geo.x[fin] + geo.w[fin] - base)) : 0;
   const puedeAtras = ini > 0;
   const puedeAdelante = geo.w.length ? fin < tira.length - 1 : true;
 
@@ -170,7 +172,7 @@ export default function WorkStrip({ trabajos }) {
     <section className="ps">
       <div className="ps-strip">
         <Flecha dir="prev" onClick={() => mover(-1)} disabled={!puedeAtras} label={tr('Anteriores', 'Previous')} />
-        <div className="ps-track" ref={track}>
+        <div className="ps-track" ref={track} style={{ clipPath: `inset(0 ${recorte}px 0 0)` }}>
           <div className="ps-rail" style={{ transform: `translateX(${-base}px)` }}>
           {tira.map((t, i) => (
             <button
