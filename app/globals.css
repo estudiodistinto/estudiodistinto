@@ -338,3 +338,21 @@ body:has(.home-azul) .go.skip{color:rgba(255,255,255,.85);border-color:rgba(255,
   .fig .fig-text{height:auto}
   .estudio .about .duo{padding-top:78px}
 }
+
+/* Preguntas frecuentes (Contacto): lista centrada, sin líneas; cada pregunta despliega su respuesta */
+.faq{width:100%;margin-top:clamp(64px,10vh,110px);display:flex;flex-direction:column;align-items:center}
+.faq-title{margin:0 0 clamp(18px,3vh,28px);font-weight:400;font-style:italic;font-size:clamp(10px,0.83vw,12px);color:rgba(255,255,255,.65)}
+.faq-list{list-style:none;margin:0;padding:0;width:min(420px,88vw);display:flex;flex-direction:column;align-items:center}
+.faq-item{width:100%}
+.faq-q{all:unset;box-sizing:border-box;cursor:pointer;width:100%;display:flex;align-items:center;justify-content:center;gap:10px;padding:8px 0;text-align:center;font-size:clamp(12px,0.95vw,14px);line-height:1.4;color:#fff}
+.faq-q:focus-visible{outline:1px solid #fff;outline-offset:3px}
+.faq-mark{position:relative;flex:none;width:9px;height:9px}
+.faq-mark::before,.faq-mark::after{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:currentColor;transition:transform .25s ease}
+.faq-mark::after{transform:rotate(90deg)}
+.faq-item.open .faq-mark::after{transform:rotate(0deg)}
+.faq-a{display:grid;grid-template-rows:0fr;transition:grid-template-rows .3s ease}
+.faq-a>div{overflow:hidden}
+.faq-item.open .faq-a{grid-template-rows:1fr}
+.faq-a p{margin:2px auto 14px;width:min(380px,86vw);font-size:clamp(10px,0.83vw,12px);line-height:1.5;color:rgba(255,255,255,.65)}
+@media (prefers-reduced-motion:reduce){.faq-a,.faq-mark::before,.faq-mark::after{transition:none}}
+.contact .faq+.direct{margin-top:clamp(56px,9vh,90px)}

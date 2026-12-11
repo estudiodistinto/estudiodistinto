@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from 'react';
 import { useLang } from '@/lib/lang';
 import { contacto } from '@/lib/i18n';
 import Logos from '@/components/Logos';
+import Faq from '@/components/Faq';
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -82,6 +83,7 @@ export default function Contacto() {
       <div className="contact-clients">
         <Logos />
       </div>
+      <Faq />
       <div className="direct">
         <a href={`mailto:${contacto.email}`}>{contacto.email}</a>
         <a href={contacto.instagramUrl} target="_blank" rel="noopener noreferrer">{contacto.instagram}</a>
