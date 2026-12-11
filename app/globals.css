@@ -387,8 +387,9 @@ body:has(.home-azul) .contact-btn:focus-visible{outline-color:#fff}
 .ps-track{flex:1;min-width:0;overflow:hidden;height:100%;display:flex;align-items:center}
 /* la tira avanza de a una miniatura, con un movimiento parejo y un frenado seco, como un carro mecánico */
 .ps-rail{display:flex;gap:8px;align-items:center;transition:transform .62s cubic-bezier(.45,.05,.3,1.04)}
-.ps-thumb.fuera{opacity:0;pointer-events:none}
-.ps-thumb{transition:opacity .3s}
+/* las que salen del plano desaparecen en seco, sin fundido */
+.ps-thumb.fuera{visibility:hidden;pointer-events:none}
+.ps-thumb{transition:none}
 .ps-track::-webkit-scrollbar{display:none}
 .ps-thumb{all:unset;cursor:pointer;flex:none;height:var(--th);transition:opacity .25s}
 .ps-thumb img,.ps-thumb video{height:var(--th);width:auto;max-width:none;display:block;background:var(--soft)}
