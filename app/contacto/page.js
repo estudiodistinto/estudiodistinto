@@ -4,6 +4,7 @@ import { useLang } from '@/lib/lang';
 import { contacto } from '@/lib/i18n';
 import Logos from '@/components/Logos';
 import Faq from '@/components/Faq';
+import ScrollCue from '@/components/ScrollCue';
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -97,6 +98,7 @@ export default function Contacto() {
         <span className="home-azul" hidden />
         <div className="convo-wrap">
           <p className="sentence">{t.contacto.ok}</p>
+        <ScrollCue />
         </div>
         {abajo}
       </section>
@@ -237,7 +239,7 @@ export default function Contacto() {
           onChange={(e) => set('web', e.target.value)}
         />
       </div>
-
+      <ScrollCue />
       </div>
       {abajo}
     </section>

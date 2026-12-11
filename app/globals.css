@@ -356,3 +356,17 @@ body:has(.home-azul) .go.skip{color:rgba(255,255,255,.85);border-color:rgba(255,
 .faq-a p{margin:2px auto 14px;width:min(380px,86vw);font-size:clamp(10px,0.83vw,12px);line-height:1.5;color:rgba(255,255,255,.65)}
 @media (prefers-reduced-motion:reduce){.faq-a,.faq-mark::before,.faq-mark::after{transition:none}}
 .contact .faq+.direct{margin-top:clamp(56px,9vh,90px)}
+
+/* Contacto: ritmo vertical parejo. 1) formulario en la primera pantalla, 2) logos, 3) preguntas frecuentes, 4) mail e Instagram.
+   Entre bloques siempre hay el mismo aire, y una flechita al pie de la primera pantalla avisa que hay más abajo. */
+.contact{--bloque:clamp(72px,12vh,120px)}
+.contact .convo-wrap{position:relative;min-height:calc(100svh - var(--header-h) - clamp(230px,32vh,300px));padding-bottom:0}
+.contact .contact-clients{margin-top:var(--bloque)}
+.contact .faq{margin-top:var(--bloque)}
+.contact .faq+.direct{margin-top:var(--bloque)}
+.contact{padding-bottom:clamp(72px,12vh,120px)}
+@media (max-width:640px){.contact .faq+.direct{margin-top:var(--bloque)}}
+.scroll-cue{position:absolute;left:50%;margin-left:-8px;bottom:clamp(8px,2vh,18px);color:rgba(255,255,255,.7);transition:opacity .3s;animation:cue 2.2s ease-in-out infinite}
+.scroll-cue.off{opacity:0;animation:none}
+@keyframes cue{0%,100%{transform:translateY(0)}50%{transform:translateY(5px)}}
+@media (prefers-reduced-motion:reduce){.scroll-cue{animation:none}}
