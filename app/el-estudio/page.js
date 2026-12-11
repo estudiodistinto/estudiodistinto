@@ -34,8 +34,7 @@ export default function ElEstudio() {
               onClick={() => { if (tipo.current !== 'mouse') { setActiva(activa === k ? null : k); setVisto(true); } }}
             >
               <span className="fig-text">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img className={`firma ${k}`} src={`/fundadoras/firma-${k}.png`} alt={t.fundadoras[k].name} />
+                <em className="fig-name">{t.fundadoras[k].name}</em>
                 <span>{t.fundadoras[k].role}</span>
                 <span>{t.fundadoras[k].text}</span>
               </span>
